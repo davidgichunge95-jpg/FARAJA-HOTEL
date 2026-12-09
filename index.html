@@ -3,14 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FARAJA HOTEL - Malindi Town - Hotel + Airbnb + Facilities + Taxi + Events</title>
+<title>FARAJA HOTEL - Malindi Town</title>
+<script>
+// ADMIN BUTTON - IKO MBELE KABISA - ITAFANYA KAZI HATA KAMA CODE NYINGINE IKIKUFA
+function openAdmin() {
+  var m = document.getElementById('adminModal');
+  if (!m) { alert('Admin Modal haikupatikana - Tafadhali upload full code tena'); return; }
+  var c = document.getElementById('adminContent');
+  if (c) c.style.display = 'none';
+  var p = document.getElementById('adminPass');
+  if (p) p.value = '';
+  m.classList.add('show');
+  m.style.display = 'block';
+}
+function closeAdmin() {
+  var m = document.getElementById('adminModal');
+  if (m) { m.classList.remove('show'); m.style.display = 'none'; }
+}
+</script>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
 body { background: linear-gradient(180deg, #FFE4F1 0%, #FFF9C4 40%, #B2F5EA 100%); }
 header { background: linear-gradient(90deg, #FF0080, #FF8A00, #FFD600); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 5px 20px rgba(255,0,128,0.5); }
 header h1 { font-size: 28px; text-shadow: 2px 2px 0 #0F1B3D; }
 header h1 span { color: #FFFF00; }
-header button { background: #00E676; color: black; border: 3px solid white; padding: 10px 16px; border-radius: 20px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #0F1B3D; }
+header button { background: #00E676; color: black; border: 3px solid white; padding: 10px 16px; border-radius: 20px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #0F1B3D; position: relative; z-index: 999; }
 .hero { background: linear-gradient(rgba(0,0,0,0.25), rgba(255,0,128,0.45)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=90'); background-size: cover; background-position: center; color: white; text-align: center; padding: 50px 15px; }
 .hero h2 { font-size: 36px; text-shadow: 3px 3px 0 #0F1B3D; }
 .hero h2 span { color: #FFFF00; }
@@ -64,24 +81,20 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 </style>
 </head>
 <body>
-
 <header>
 <div><h1>FARAJA <span>HOTEL</span></h1><p>Malindi Town - Hotel + Airbnb + Facilities + Taxi</p></div>
 <div style="display:flex;gap:8px;">
-<button onclick="openAdmin()">Hotel Admin</button>
+<button id="adminBtn" onclick="openAdmin(); return false;" style="z-index:9999;position:relative;cursor:pointer;">Hotel Admin</button>
 <button onclick="document.getElementById('chooseBox').scrollIntoView({behavior:'smooth'})">Book Now</button>
 </div>
 </header>
-
 <div class="hero">
 <h2>Welcome To <span>FARAJA HOTEL</span></h2>
 <p>Malindi Town - Choose Hotel Rooms OR Airbnb OR Facilities</p>
 <div style="margin-top:12px;"><span style="background:#0F1B3D;color:#FFFF00;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:13px;">FREE: WiFi | Laundry | 24 Hour Room Service</span></div>
 <div style="margin-top:10px;"><span style="background:#FFD600;color:black;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:13px;" id="heroRating">⭐ 4.9 - Loved By Guests - See Reviews Below</span></div>
 </div>
-
 <div class="wrap">
-
 <div class="box" id="chooseBox" style="border-color:#0F1B3D;">
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:stretch;">
 <div class="choose-card" style="background:#FFE4F1;" onclick="setCategory('Hotel')">
@@ -98,7 +111,6 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 </div>
 </div>
 </div>
-
 <div class="box" style="border-color:#0F1B3D;">
 <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
 <a id="socialTikTok" href="https://tiktok.com" target="_blank" style="background:black;color:white;padding:10px 16px;border-radius:20px;font-weight:bold;text-decoration:none;">🎵 TikTok</a>
@@ -108,23 +120,19 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 </div>
 <p style="text-align:center;font-size:12px;color:#666;margin-top:8px;">Follow FARAJA HOTEL on TikTok, Facebook, Instagram, WhatsApp for Special Events</p>
 </div>
-
 <div class="box" id="eventsBox" style="border-color:#FF0080;">
 <h3 style="text-align:center;">🎉 Special Events - FARAJA HOTEL - Advertise & Share</h3>
 <p style="text-align:center;color:#666;font-size:13px;">Special Events by FARAJA HOTEL - Share to TikTok, Facebook, Instagram, WhatsApp</p>
 <div id="publicEvents"></div>
 </div>
-
 <div id="hotelSection" style="display:none;">
 <h3 style="text-align:center;margin:10px 0;">🏨 HOTEL GUEST ROOMS ONLY - Malindi Town</h3>
 <div class="rooms" id="hotelRoomsGrid"></div>
 </div>
-
 <div id="bnbSection" style="display:none;">
 <h3 style="text-align:center;margin:10px 0;">🏠 AIRBNB / BnB APARTMENTS ONLY - Malindi Town</h3>
 <div class="rooms" id="bnbRoomsGrid"></div>
 </div>
-
 <div id="facilitySection" style="display:none;">
 <h3 style="text-align:center;margin:10px 0;">🎉 OTHER HOTEL FACILITIES ONLY - Malindi Town</h3>
 <p style="text-align:center;color:#666;font-size:13px;">Prices are PER DAY.</p>
@@ -135,7 +143,6 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 <p style="font-size:13px;color:#666;">• Swimming is Paid Onsite - Adults KSh 300, Kids KSh 150</p>
 </div>
 </div>
-
 <div class="box" style="border-color:#00E676;">
 <h3 style="text-align:center;">🚖 Taxi To Malindi Airport - Available On Request</h3>
 <p style="text-align:center;color:#666;font-size:13px;">Safe Taxi - Hotel To Airport OR Airport To Hotel - Book In Advance - Driver Will Wait For You</p>
@@ -145,7 +152,6 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 <div style="background:#FFE4F1;padding:14px;border-radius:12px;text-align:center;grid-column:1/-1;"><div style="font-size:30px;">🚖</div><h4>Malindi Town Trips - On Request</h4><p style="font-size:13px;">Hotel → Malindi Town / Beach / Market / Anywhere In Malindi - Price On Request - Ask Hotel On WhatsApp<br><b>Round Trip - Hotel To Airport + Back - KSh 2,000</b></p><button class="btn btn-dark" onclick="chatHotel()">Ask Price - WhatsApp Hotel</button></div>
 </div>
 </div>
-
 <div class="box" style="border-color:#FFD600;">
 <h3 style="text-align:center;">⭐ Guest Reviews</h3>
 <p style="text-align:center;color:#666;font-size:13px;">What our guests say about FARAJA HOTEL</p>
@@ -153,7 +159,6 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 <div id="publicReviews"></div>
 <button class="btn btn-dark" onclick="document.getElementById('reviewFormBox').scrollIntoView({behavior:'smooth'})">Leave A Review</button>
 </div>
-
 <div class="box" id="reviewFormBox">
 <h3>✍️ Leave A Review - FARAJA HOTEL</h3>
 <div class="row"><div><label>Your Name *</label><input id="revName" placeholder="e.g. Mary Wanjiru"></div><div><label>What Did You Book?</label><select id="revCategory"><option>Hotel Guest Room</option><option>Airbnb / BnB</option><option>Other Hotel Facility</option></select></div></div>
@@ -167,7 +172,6 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 <div><label>Your Review *</label><textarea id="revText" rows="3" placeholder="e.g. Clean room, friendly staff, great food, I loved my stay!"></textarea></div>
 <button class="btn btn-orange" onclick="submitReview()">Submit Review</button>
 </div>
-
 <div class="box" style="border-color:#0F1B3D;margin-top:20px;">
 <h3 style="text-align:center;">⭐ FARAJA HOTEL SERVICES</h3>
 <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;">
@@ -177,17 +181,14 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 <div style="background:#FFE4F1;padding:14px;border-radius:12px;text-align:center;"><div style="font-size:30px;">🍲</div><h4>African Dishes</h4><p style="font-size:12px;color:#666;">6 African Dishes - See Menu Below</p><button class="btn btn-dark" onclick="document.getElementById('africanMenuBox').scrollIntoView({behavior:'smooth'})">View African Menu</button></div>
 </div>
 </div>
-
 <div class="box" style="border-color:#FF8A00;" id="africanMenuBox">
 <h3 style="text-align:center;">🍲 AFRICAN DISHES - 6 Dishes - Order From Room</h3>
 <div id="africanMenu"></div>
 </div>
-
 <div class="box" style="border-color:#FF8A00;">
 <h3 style="text-align:center;">🍛 SWAHILI DISHES - Order From Hotel Kitchen</h3>
 <div id="swahiliMenu"></div>
 </div>
-
 <div class="box" style="border-color:#00E676;">
 <h3 style="text-align:center;">🥤 BEVERAGES - Order Inside Your Hotel Room</h3>
 <p style="text-align:center;color:#666;font-size:13px;">Delivered To Your Room - 24 Hour Room Service - Free Delivery For Guests</p>
@@ -202,7 +203,6 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 </div>
 <div id="beverageMenu"></div>
 </div>
-
 <div class="box" id="bookingBox" style="border:3px solid #FF0080;">
 <h3>📝 Booking Form - <span id="bookingTitle">Please Choose Hotel OR Airbnb OR Facilities First</span></h3>
 <p style="background:#FFF9C4;padding:10px;border-radius:10px;font-size:13px;text-align:center;">Booking Category: <b id="bookingCategoryLabel">Not Chosen Yet</b> - You can change category here if you change your mind.</p>
@@ -225,7 +225,6 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 <button class="btn btn-green" id="confirmBtn" onclick="confirmBooking()">Confirm Booking - Get Receipt</button>
 <button class="btn btn-dark" onclick="chatHotel()">Contact Hotel - WhatsApp</button>
 </div>
-
 <div class="box">
 <h3>🔒 My Bookings - Private - Only You Can See Yours</h3>
 <p style="color:#666;font-size:13px;">For privacy, bookings are NOT shown on the website. Enter your phone number to see ONLY your own bookings.</p>
@@ -233,7 +232,6 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 <button class="btn btn-dark" onclick="viewMyBookings()">View My Bookings - Private</button>
 <div id="myBookingsPrivate" style="margin-top:12px;"></div>
 </div>
-
 <div class="box">
 <h3>📞 Contact Us - FARAJA HOTEL</h3>
 <p><b>Hotel Phone / WhatsApp:</b> 0792485344</p>
@@ -247,13 +245,11 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 <button class="btn btn-green" onclick="chatHotel()">Chat with Hotel on WhatsApp</button>
 </div>
 </div>
-
 <div class="float-wa" onclick="chatHotel()">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="width:38px;height:38px;">
-  <span style="position:absolute;top:-6px;right:-6px;background:#FF0000;color:white;font-size:11px;font-weight:bold;padding:2px 6px;border-radius:10px;">Chat</span>
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="width:38px;height:38px;">
+<span style="position:absolute;top:-6px;right:-6px;background:#FF0000;color:white;font-size:11px;font-weight:bold;padding:2px 6px;border-radius:10px;">Chat</span>
 </div>
-
-<div class="modal" id="adminModal">
+<div class="modal" id="adminModal" onclick="if(event.target===this) closeAdmin()">
 <div class="modal-card">
 <h3>🔐 Hotel Admin Dashboard</h3>
 <p style="color:#666;font-size:13px;margin:8px 0;">Enter password to unlock. Default Password: 1234</p>
@@ -294,7 +290,6 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 <button class="btn" style="background:#E5E7EB;" onclick="closeAdmin()">Close</button>
 </div>
 </div>
-
 <div class="modal" id="taxiModal">
 <div class="modal-card">
 <h3>🚖 Book Taxi - Malindi Airport - On Request</h3>
@@ -308,7 +303,6 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 <button class="btn" style="background:#E5E7EB;" onclick="closeTaxi()">Close</button>
 </div>
 </div>
-
 <div class="modal" id="serviceModal">
 <div class="modal-card">
 <h3 id="serviceTitle">Book Service</h3>
@@ -320,7 +314,6 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 <button class="btn" style="background:#E5E7EB;" onclick="closeService()">Close</button>
 </div>
 </div>
-
 <div class="modal" id="receiptModal">
 <div class="modal-card" style="max-width:450px;">
 <div id="receiptContent" style="background:white;color:black;padding:15px;border:1px dashed black;font-family:'Courier New',monospace;font-size:13px;line-height:1.7;"></div>
@@ -332,9 +325,7 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 <button class="btn" style="background:#E5E7EB;" onclick="closeReceipt()">Close</button>
 </div>
 </div>
-
 <div class="toast" id="toast"></div>
-
 <script>
 let HOTEL_PHONE = "254792485344";
 let HOTEL_NAME = "FARAJA HOTEL";
@@ -356,922 +347,147 @@ let SELECTED_STARS = 0;
 let SOCIAL_LINKS = JSON.parse(localStorage.getItem('faraja_social') || '{"tiktok":"https://tiktok.com","facebook":"https://facebook.com","instagram":"https://instagram.com","whatsapp":"254792485344"}');
 let EVENTS = JSON.parse(localStorage.getItem('faraja_events') || '[]');
 if (EVENTS.length === 0) {
-  EVENTS = [
-    { title: "New Year Party - Malindi Beach Night", date: "2026-12-31", price: "Entry KSh 1,000", desc: "Live DJ, Dance, Nyama Choma, Cocktails, Fireworks. Come celebrate New Year at FARAJA HOTEL Events Garden!", media: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=90", mediaType: "image" }
-  ];
-  localStorage.setItem('faraja_events', JSON.stringify(EVENTS));
+EVENTS = [{ title: "New Year Party - Malindi Beach Night", date: "2026-12-31", price: "Entry KSh 1,000", desc: "Live DJ, Dance, Nyama Choma, Cocktails, Fireworks. Come celebrate New Year at FARAJA HOTEL Events Garden!", media: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=90", mediaType: "image" }];
+localStorage.setItem('faraja_events', JSON.stringify(EVENTS));
 }
 let TEMP_EVENT_MEDIA = "";
 let TEMP_EVENT_TYPE = "image";
 let REVIEWS = JSON.parse(localStorage.getItem('faraja_reviews') || '[]');
 if (REVIEWS.length === 0) {
-  REVIEWS = [
-    { name: "Mary Wanjiru", category: "Hotel Guest Room", stars: 5, text: "Clean room, friendly staff, great food. I loved my stay at Faraja Hotel!", date: "2026-01-10", status: "approved" },
-    { name: "John Kamau", category: "Airbnb / BnB", stars: 5, text: "Beautiful apartment, near the beach, WiFi was fast. Best BnB in Malindi!", date: "2026-01-12", status: "approved" },
-    { name: "Amina Said", category: "Hotel Guest Room", stars: 4, text: "Very good service, delicious Swahili dishes, room was clean and comfortable.", date: "2026-01-15", status: "approved" }
-  ];
-  localStorage.setItem('faraja_reviews', JSON.stringify(REVIEWS));
+REVIEWS = [
+{ name: "Mary Wanjiru", category: "Hotel Guest Room", stars: 5, text: "Clean room, friendly staff, great food. I loved my stay at Faraja Hotel!", date: "2026-01-10", status: "approved" },
+{ name: "John Kamau", category: "Airbnb / BnB", stars: 5, text: "Beautiful apartment, near the beach, WiFi was fast. Best BnB in Malindi!", date: "2026-01-12", status: "approved" },
+{ name: "Amina Said", category: "Hotel Guest Room", stars: 4, text: "Very good service, delicious Swahili dishes, room was clean and comfortable.", date: "2026-01-15", status: "approved" }
+];
+localStorage.setItem('faraja_reviews', JSON.stringify(REVIEWS));
 }
 let ROOM_NUMBERS = { "Single": 101, "Double": 201, "Executive": 301, "Deluxe": 401, "Studio Apartment": 501, "1 Bedroom Apartment": 601, "2 Bedroom Apartment": 701, "Private Villa": 801, "Conference Room": 901, "Events Garden": 902, "VVIP Lounge": 903 };
 let DEFAULT_AVAILABILITY = { "Single": true, "Double": true, "Executive": true, "Deluxe": true, "Studio Apartment": true, "1 Bedroom Apartment": true, "2 Bedroom Apartment": true, "Private Villa": true, "Conference Room": true, "Events Garden": true, "VVIP Lounge": true };
 let AVAILABILITY = JSON.parse(localStorage.getItem('faraja_availability') || JSON.stringify(DEFAULT_AVAILABILITY));
 let NEGATIVE_WORDS = ["bad","poor","dirty","terrible","awful","horrible","worst","disgusting","rude","smelly","broken","noisy","scam","cheat","disappoint","angry","hate","never again","waste","useless","filthy","stink","cockroach","rat","cold food","late","steal","theft","unsafe","danger"];
 let SWAHILI_DISHES = [
-  { name: "Biryani - Chicken", desc: "Spiced rice, chicken, salad, kachumbari", price: 600 },
-  { name: "Pilau - Beef", desc: "Spiced rice, beef, kachumbari, pilipili", price: 500 },
-  { name: "Wali wa Nazi - Coconut Rice + Fish", desc: "Coconut rice, grilled fish, mchicha", price: 700 },
-  { name: "Samaki wa Kupaka - Grilled Fish", desc: "Grilled fish in coconut sauce, ugali / rice", price: 800 },
-  { name: "Mchuzi wa Samaki - Fish Stew", desc: "Fish stew, coconut, ugali / wali", price: 750 },
-  { name: "Madafu - Fresh Coconut", desc: "Fresh cold coconut - drink", price: 200 }
+{ name: "Biryani - Chicken", desc: "Spiced rice, chicken, salad, kachumbari", price: 600 },
+{ name: "Pilau - Beef", desc: "Spiced rice, beef, kachumbari, pilipili", price: 500 },
+{ name: "Wali wa Nazi - Coconut Rice + Fish", desc: "Coconut rice, grilled fish, mchicha", price: 700 },
+{ name: "Samaki wa Kupaka - Grilled Fish", desc: "Grilled fish in coconut sauce, ugali / rice", price: 800 },
+{ name: "Mchuzi wa Samaki - Fish Stew", desc: "Fish stew, coconut, ugali / wali", price: 750 },
+{ name: "Madafu - Fresh Coconut", desc: "Fresh cold coconut - drink", price: 200 }
 ];
 let AFRICAN_DISHES = [
-  { name: "Ugali + Nyama Choma", desc: "Ugali, grilled meat, kachumbari, pilipili", price: 650 },
-  { name: "Githeri", desc: "Maize + beans, avocado, cabbage", price: 300 },
-  { name: "Matumbo + Ugali", desc: "Matumbo stew, ugali, sukuma wiki", price: 550 },
-  { name: "Sukuma Wiki + Ugali", desc: "Sukuma wiki, ugali, kachumbari", price: 350 },
-  { name: "Beef Stew + Rice", desc: "Beef stew, white rice, cabbage", price: 600 },
-  { name: "Chicken Stew + Ugali", desc: "Chicken stew, ugali, sukuma wiki", price: 600 }
+{ name: "Ugali + Nyama Choma", desc: "Ugali, grilled meat, kachumbari, pilipili", price: 650 },
+{ name: "Githeri", desc: "Maize + beans, avocado, cabbage", price: 300 },
+{ name: "Matumbo + Ugali", desc: "Matumbo stew, ugali, sukuma wiki", price: 550 },
+{ name: "Sukuma Wiki + Ugali", desc: "Sukuma wiki, ugali, kachumbari", price: 350 },
+{ name: "Beef Stew + Rice", desc: "Beef stew, white rice, cabbage", price: 600 },
+{ name: "Chicken Stew + Ugali", desc: "Chicken stew, ugali, sukuma wiki", price: 600 }
 ];
 let BEVERAGES = [
-  { name: "Fresh Mango Juice", cat: "Juice", desc: "Fresh mango juice - 500ml", price: 250 },
-  { name: "Fresh Passion Juice", cat: "Juice", desc: "Fresh passion juice - 500ml", price: 250 },
-  { name: "Fresh Orange Juice", cat: "Juice", desc: "Fresh orange juice - 500ml", price: 250 },
-  { name: "Fresh Pineapple Juice", cat: "Juice", desc: "Fresh pineapple juice - 500ml", price: 250 },
-  { name: "Mineral Water - 500ml", cat: "Water", desc: "Cold mineral water - 500ml", price: 100 },
-  { name: "Mineral Water - 1 Litre", cat: "Water", desc: "Cold mineral water - 1 Litre", price: 150 },
-  { name: "Coffee - Black", cat: "Coffee", desc: "Black coffee - hot", price: 150 },
-  { name: "Coffee - White", cat: "Coffee", desc: "White coffee with milk - hot", price: 200 },
-  { name: "Cappuccino", cat: "Coffee", desc: "Cappuccino - hot, with foam", price: 300 },
-  { name: "Del Monte - Mango", cat: "Del Monte", desc: "Del Monte mango juice - 1 Litre", price: 350 },
-  { name: "Del Monte - Tropical", cat: "Del Monte", desc: "Del Monte tropical juice - 1 Litre", price: 350 },
-  { name: "Del Monte - Passion", cat: "Del Monte", desc: "Del Monte passion juice - 1 Litre", price: 350 },
-  { name: "Del Monte - Apple", cat: "Del Monte", desc: "Del Monte apple juice - 1 Litre", price: 350 },
-  { name: "Soda - 300ml", cat: "Soda", desc: "Coca Cola / Fanta / Sprite - 300ml - Cold", price: 100 },
-  { name: "Soda - 500ml", cat: "Soda", desc: "Coca Cola / Fanta / Sprite - 500ml - Cold", price: 150 },
-  { name: "Red Wine - Glass", cat: "Wine", desc: "Red wine - 1 glass", price: 500 },
-  { name: "White Wine - Glass", cat: "Wine", desc: "White wine - 1 glass", price: 500 },
-  { name: "Red Wine - Bottle", cat: "Wine", desc: "Red wine - Full bottle 750ml", price: 2500 },
-  { name: "White Wine - Bottle", cat: "Wine", desc: "White wine - Full bottle 750ml", price: 2500 }
+{ name: "Fresh Mango Juice", cat: "Juice", desc: "Fresh mango juice - 500ml", price: 250 },
+{ name: "Fresh Passion Juice", cat: "Juice", desc: "Fresh passion juice - 500ml", price: 250 },
+{ name: "Fresh Orange Juice", cat: "Juice", desc: "Fresh orange juice - 500ml", price: 250 },
+{ name: "Fresh Pineapple Juice", cat: "Juice", desc: "Fresh pineapple juice - 500ml", price: 250 },
+{ name: "Mineral Water - 500ml", cat: "Water", desc: "Cold mineral water - 500ml", price: 100 },
+{ name: "Mineral Water - 1 Litre", cat: "Water", desc: "Cold mineral water - 1 Litre", price: 150 },
+{ name: "Coffee - Black", cat: "Coffee", desc: "Black coffee - hot", price: 150 },
+{ name: "Coffee - White", cat: "Coffee", desc: "White coffee with milk - hot", price: 200 },
+{ name: "Cappuccino", cat: "Coffee", desc: "Cappuccino - hot, with foam", price: 300 },
+{ name: "Del Monte - Mango", cat: "Del Monte", desc: "Del Monte mango juice - 1 Litre", price: 350 },
+{ name: "Del Monte - Tropical", cat: "Del Monte", desc: "Del Monte tropical juice - 1 Litre", price: 350 },
+{ name: "Del Monte - Passion", cat: "Del Monte", desc: "Del Monte passion juice - 1 Litre", price: 350 },
+{ name: "Del Monte - Apple", cat: "Del Monte", desc: "Del Monte apple juice - 1 Litre", price: 350 },
+{ name: "Soda - 300ml", cat: "Soda", desc: "Coca Cola / Fanta / Sprite - 300ml - Cold", price: 100 },
+{ name: "Soda - 500ml", cat: "Soda", desc: "Coca Cola / Fanta / Sprite - 500ml - Cold", price: 150 },
+{ name: "Red Wine - Glass", cat: "Wine", desc: "Red wine - 1 glass", price: 500 },
+{ name: "White Wine - Glass", cat: "Wine", desc: "White wine - 1 glass", price: 500 },
+{ name: "Red Wine - Bottle", cat: "Wine", desc: "Red wine - Full bottle 750ml", price: 2500 },
+{ name: "White Wine - Bottle", cat: "Wine", desc: "White wine - Full bottle 750ml", price: 2500 }
 ];
 let ROOMS_DATA = {
-  "Hotel Guest Room": [
-    { name: "Single", price: 2000, label: "Single - KSh 2,000", desc: "1 Bed - 1 Guest - WiFi - TV - Bathroom", img: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=90" },
-    { name: "Double", price: 3500, label: "Double - KSh 3,500", desc: "1 Double Bed - 2 Guests - WiFi - TV - Bathroom", img: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=90" },
-    { name: "Executive", price: 4500, label: "Executive - KSh 4,500", desc: "King Bed - 2 Guests - WiFi - TV - Fridge - Breakfast", img: "https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=900&q=90" },
-    { name: "Deluxe", price: 6000, label: "Deluxe - KSh 6,000", desc: "King Bed + Sofa - 3 Guests - WiFi - TV - Fridge - Kitchen - Breakfast", img: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=900&q=90" }
-  ],
-  "Airbnb / BnB": [
-    { name: "Studio Apartment", price: 3000, label: "Studio Apartment - KSh 3,000", desc: "1 Bed - 2 Guests - Kitchen - WiFi - TV - Self Catering", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=90" },
-    { name: "1 Bedroom Apartment", price: 5000, label: "1 Bedroom Apartment - KSh 5,000", desc: "1 Bedroom - 4 Guests - Kitchen - WiFi - TV - Balcony", img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=90" },
-    { name: "2 Bedroom Apartment", price: 8000, label: "2 Bedroom Apartment - KSh 8,000", desc: "2 Bedrooms - 6 Guests - Full Kitchen - WiFi - TV - Balcony - Sea View", img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=90" },
-    { name: "Private Villa", price: 15000, label: "Private Villa - KSh 15,000", desc: "3 Bedrooms - 8 Guests - Private Pool - Full Kitchen - WiFi - Parking", img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=90" }
-  ],
-  "Other Hotel Facility": [
-    { name: "Conference Room", price: 15000, label: "Conference Room - KSh 15,000 / Day", desc: "Seats 50 People - Projector - WiFi - Sound System - Tables + Chairs - Free Parking", img: "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=900&q=90" },
-    { name: "Events Garden", price: 20000, label: "Events Garden - KSh 20,000 / Day", desc: "Open Garden - Seats 200 People - Wedding / Party / Graduation - Lights - Sound System", img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=90" },
-    { name: "VVIP Lounge", price: 10000, label: "VVIP Lounge - KSh 10,000 / Day", desc: "Private Lounge - Seats 20 People - VIP Sofas - TV - Fridge - Private Waiter - WiFi", img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=90" }
-  ]
+"Hotel Guest Room": [
+{ name: "Single", price: 2000, label: "Single - KSh 2,000", desc: "1 Bed - 1 Guest - WiFi - TV - Bathroom", img: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=90" },
+{ name: "Double", price: 3500, label: "Double - KSh 3,500", desc: "1 Double Bed - 2 Guests - WiFi - TV - Bathroom", img: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=90" },
+{ name: "Executive", price: 4500, label: "Executive - KSh 4,500", desc: "King Bed - 2 Guests - WiFi - TV - Fridge - Breakfast", img: "https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=900&q=90" },
+{ name: "Deluxe", price: 6000, label: "Deluxe - KSh 6,000", desc: "King Bed + Sofa - 3 Guests - WiFi - TV - Fridge - Kitchen - Breakfast", img: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=900&q=90" }
+],
+"Airbnb / BnB": [
+{ name: "Studio Apartment", price: 3000, label: "Studio Apartment - KSh 3,000", desc: "1 Bed - 2 Guests - Kitchen - WiFi - TV - Self Catering", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=90" },
+{ name: "1 Bedroom Apartment", price: 5000, label: "1 Bedroom Apartment - KSh 5,000", desc: "1 Bedroom - 4 Guests - Kitchen - WiFi - TV - Balcony", img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=90" },
+{ name: "2 Bedroom Apartment", price: 8000, label: "2 Bedroom Apartment - KSh 8,000", desc: "2 Bedrooms - 6 Guests - Full Kitchen - WiFi - TV - Balcony - Sea View", img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=90" },
+{ name: "Private Villa", price: 15000, label: "Private Villa - KSh 15,000", desc: "3 Bedrooms - 8 Guests - Private Pool - Full Kitchen - WiFi - Parking", img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=90" }
+],
+"Other Hotel Facility": [
+{ name: "Conference Room", price: 15000, label: "Conference Room - KSh 15,000 / Day", desc: "Seats 50 People - Projector - WiFi - Sound System - Tables + Chairs - Free Parking", img: "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=900&q=90" },
+{ name: "Events Garden", price: 20000, label: "Events Garden - KSh 20,000 / Day", desc: "Open Garden - Seats 200 People - Wedding / Party / Graduation - Lights - Sound System", img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=90" },
+{ name: "VVIP Lounge", price: 10000, label: "VVIP Lounge - KSh 10,000 / Day", desc: "Private Lounge - Seats 20 People - VIP Sofas - TV - Fridge - Private Waiter - WiFi", img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=90" }
+]
 };
-function toast(msg) {
-  let t = document.getElementById('toast');
-  t.textContent = msg;
-  t.style.display = 'block';
-  setTimeout(function() { t.style.display = 'none'; }, 3000);
-}
-function isAvailable(roomName) { return AVAILABILITY[roomName] !== false; }
-function getBookingsForRoom(roomName) { return BOOKINGS.filter(function(b){ return b.room === roomName && b.status !== 'Cancelled'; }); }
-function isNegativeReview(stars, text) {
-  if (stars <= 3) return true;
-  let lower = text.toLowerCase();
-  for (let i = 0; i < NEGATIVE_WORDS.length; i++) {
-    if (lower.includes(NEGATIVE_WORDS[i])) return true;
-  }
-  return false;
-}
-function setStars(n) {
-  SELECTED_STARS = n;
-  for (let i = 1; i <= 5; i++) {
-    document.getElementById('star' + i).classList.toggle('selected', i <= n);
-  }
-  let labels = {1: "1 Star - Poor", 2: "2 Stars - Not Good", 3: "3 Stars - Average", 4: "4 Stars - Very Good", 5: "5 Stars - Excellent"};
-  document.getElementById('starText').textContent = labels[n];
-}
-function submitReview() {
-  let name = document.getElementById('revName').value.trim();
-  let cat = document.getElementById('revCategory').value;
-  let text = document.getElementById('revText').value.trim();
-  if (!name || !text) return alert('Please fill in Name + Review');
-  if (SELECTED_STARS === 0) return alert('Please click stars to rate');
-  let isNeg = isNegativeReview(SELECTED_STARS, text);
-  let review = { name: name, category: cat, stars: SELECTED_STARS, text: text, date: new Date().toLocaleDateString(), status: isNeg ? 'blocked' : 'approved', reason: isNeg ? 'Private - Admin only' : 'Shown to guests' };
-  REVIEWS.unshift(review);
-  localStorage.setItem('faraja_reviews', JSON.stringify(REVIEWS));
-  renderPublicReviews();
-  document.getElementById('revName').value = '';
-  document.getElementById('revText').value = '';
-  setStars(0);
-  document.getElementById('starText').textContent = 'Click stars to rate - 5 = Excellent, 1 = Poor';
-  if (isNeg) alert('Thank you for your feedback. Your review has been sent privately to the hotel management.');
-  else toast('Thank you! Your review is now visible to guests.');
-}
-function renderPublicReviews() {
-  let div = document.getElementById('publicReviews');
-  let approved = REVIEWS.filter(function(r){ return r.status === 'approved'; });
-  if (approved.length === 0) { div.innerHTML = '<p style="text-align:center;color:#666;">No reviews yet. Be the first to review!</p>'; return; }
-  let totalStars = 0;
-  approved.forEach(function(r){ totalStars += r.stars; });
-  let avg = (totalStars / approved.length).toFixed(1);
-  document.getElementById('publicRatingText').textContent = '⭐ ' + avg + ' Average - Based on ' + approved.length + ' Guest Reviews';
-  document.getElementById('heroRating').textContent = '⭐ ' + avg + ' - Loved By Guests - See Reviews Below';
-  div.innerHTML = '';
-  approved.slice(0, 6).forEach(function(r){
-    let d = document.createElement('div');
-    d.className = 'review-card';
-    let stars = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
-    d.innerHTML = '<b>' + r.name + '</b> <span style="color:#FFD600;">' + stars + '</span> <span style="font-size:12px;color:#666;">' + r.category + ' | ' + r.date + '</span><br>' + r.text;
-    div.appendChild(d);
-  });
-}
-function renderAdminReviews() {
-  let div = document.getElementById('adminReviewsSection');
-  let approved = REVIEWS.filter(function(r){ return r.status === 'approved'; });
-  let blocked = REVIEWS.filter(function(r){ return r.status === 'blocked'; });
-  div.innerHTML = '<h4>⭐ All Reviews - Admin Only - Confidential - Total: ' + REVIEWS.length + '</h4>';
-  div.innerHTML += '<p style="font-size:12px;color:#666;">Admin Only - Guests see ' + approved.length + ' reviews. ' + blocked.length + ' reviews are kept private for Admin review.</p>';
-  div.innerHTML += '<h4 style="margin-top:12px;color:#00A651;">✅ Reviews Shown To Guests (' + approved.length + ')</h4>';
-  approved.forEach(function(r){
-    let realIdx = REVIEWS.indexOf(r);
-    let d = document.createElement('div');
-    d.style.cssText = 'background:#E6FFFA;padding:10px;border-radius:10px;margin-bottom:8px;';
-    d.innerHTML = '<b>' + r.name + ' - ' + r.stars + ' Stars - ' + r.category + ' - ' + r.date + '</b><br>' + r.text + '<br><button onclick="adminBlockReview(' + realIdx + ')" style="background:#FF0000;color:white;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Block This Review</button> <button onclick="adminDeleteReview(' + realIdx + ')" style="background:#0F1B3D;color:white;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Delete</button>';
-    div.appendChild(d);
-  });
-  div.innerHTML += '<h4 style="margin-top:15px;color:#FF0000;">🚫 Private Reviews - Admin Only (' + blocked.length + ')</h4>';
-  blocked.forEach(function(r){
-    let realIdx = REVIEWS.indexOf(r);
-    let d = document.createElement('div');
-    d.style.cssText = 'background:#FFE4E4;padding:10px;border-radius:10px;margin-bottom:8px;border:2px solid #FF0000;';
-    d.innerHTML = '<b>🚫 PRIVATE - ' + r.name + ' - ' + r.stars + ' Stars - ' + r.category + ' - ' + r.date + '</b><br>' + r.text + '<br><span style="font-size:12px;color:#FF0000;">Reason: ' + r.reason + '</span><br><button onclick="adminApproveReview(' + realIdx + ')" style="background:#00E676;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Approve - Show To Guests</button> <button onclick="adminDeleteReview(' + realIdx + ')" style="background:#0F1B3D;color:white;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Delete</button>';
-    div.appendChild(d);
-  });
-}
-function adminBlockReview(idx) {
-  REVIEWS[idx].status = 'blocked'; REVIEWS[idx].reason = 'Blocked by Admin - Private';
-  localStorage.setItem('faraja_reviews', JSON.stringify(REVIEWS));
-  renderPublicReviews(); renderAdminReviews(); toast('Review blocked - Guests will no longer see it');
-}
-function adminApproveReview(idx) {
-  REVIEWS[idx].status = 'approved'; REVIEWS[idx].reason = 'Approved by Admin';
-  localStorage.setItem('faraja_reviews', JSON.stringify(REVIEWS));
-  renderPublicReviews(); renderAdminReviews(); toast('Review approved - Now visible to guests');
-}
-function adminDeleteReview(idx) {
-  if (!confirm('Delete this review?')) return;
-  REVIEWS.splice(idx, 1);
-  localStorage.setItem('faraja_reviews', JSON.stringify(REVIEWS));
-  renderPublicReviews(); renderAdminReviews(); toast('Review deleted');
-}
-function saveAdminSecurity() {
-  let idNo = document.getElementById('adminIDNo').value.trim();
-  let newPass = document.getElementById('newAdminPass').value.trim();
-  if (!idNo) return alert('Please enter your Admin ID No - It is needed for Forgot Password');
-  ADMIN_ID_NO = idNo;
-  localStorage.setItem('faraja_admin_id', idNo);
-  if (newPass) {
-    ADMIN_PASSWORD = newPass;
-    localStorage.setItem('faraja_admin_pass', newPass);
-  }
-  document.getElementById('adminSecurityInfo').textContent = 'Saved! Admin ID No: ' + idNo + ' - Password updated. Guests cannot see this.';
-  document.getElementById('newAdminPass').value = '';
-  toast('Admin Security Saved - ID No + Password Updated');
-}
-function showForgotPassword() {
-  let box = document.getElementById('forgotBox');
-  box.style.display = box.style.display === 'none' ? 'block' : 'none';
-}
-function resetPasswordWithID() {
-  let enteredID = document.getElementById('forgotID').value.trim();
-  let newPass = document.getElementById('forgotNewPass').value.trim();
-  if (!enteredID || !newPass) return alert('Please enter Admin ID No + New Password');
-  let savedID = localStorage.getItem('faraja_admin_id') || "";
-  if (!savedID) return alert('No Admin ID No saved yet. Please ask Admin to set ID No first in Admin > Security, or use default password 1234.');
-  if (enteredID !== savedID) return alert('Wrong Admin ID No. Only the real Admin knows this ID No. Try again.');
-  ADMIN_PASSWORD = newPass;
-  localStorage.setItem('faraja_admin_pass', newPass);
-  document.getElementById('forgotBox').style.display = 'none';
-  document.getElementById('adminPass').value = newPass;
-  alert('Password Reset Successful! Your new password is now saved. You can now click Unlock Admin.');
-  toast('Password Reset With ID No - Success');
-}
-function updateSocialLinks() {
-  let t = document.getElementById('socialTikTok'); if (t) t.href = SOCIAL_LINKS.tiktok || "https://tiktok.com";
-  let f = document.getElementById('socialFB'); if (f) f.href = SOCIAL_LINKS.facebook || "https://facebook.com";
-  let ig = document.getElementById('socialIG'); if (ig) ig.href = SOCIAL_LINKS.instagram || "https://instagram.com";
-}
-function handleEventMedia(input) {
-  let file = input.files[0];
-  if (!file) return;
-  let reader = new FileReader();
-  reader.onload = function(e) {
-    TEMP_EVENT_MEDIA = e.target.result;
-    TEMP_EVENT_TYPE = file.type.indexOf('video') !== -1 ? 'video' : 'image';
-    document.getElementById('eventMediaPreview').innerHTML = TEMP_EVENT_TYPE === 'video' ? '<video src="' + TEMP_EVENT_MEDIA + '" controls style="width:100%;border-radius:10px;"></video>' : '<img src="' + TEMP_EVENT_MEDIA + '" style="width:100%;border-radius:10px;">';
-  };
-  reader.readAsDataURL(file);
-}
-function renderPublicEvents() {
-  let div = document.getElementById('publicEvents');
-  if (!div) return;
-  updateSocialLinks();
-  if (EVENTS.length === 0) { div.innerHTML = '<p style="text-align:center;color:#666;">No special events now. Follow us on TikTok, Facebook, Instagram for new events!</p>'; return; }
-  div.innerHTML = '';
-  EVENTS.forEach(function(ev){
-    let d = document.createElement('div');
-    d.style.cssText = 'background:#FFFBEB;padding:12px;border-radius:12px;margin-bottom:12px;border:2px solid #FF0080;';
-    let mediaHtml = '';
-    if (ev.media) {
-      if (ev.mediaType === 'video') mediaHtml = '<video src="' + ev.media + '" controls style="width:100%;height:220px;object-fit:cover;border-radius:10px;"></video>';
-      else mediaHtml = '<img src="' + ev.media + '" style="width:100%;height:220px;object-fit:cover;border-radius:10px;">';
-    }
-    d.innerHTML = mediaHtml + '<h4 style="margin-top:8px;">' + ev.title + '</h4><p style="font-size:13px;color:#666;">📅 Date: ' + ev.date + ' | 💰 ' + ev.price + '</p><p style="font-size:13px;">' + ev.desc + '</p>' +
-    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
-    '<button onclick="shareEventWA(\'' + ev.title.replace(/'/g,'') + '\')" style="background:#25D366;border:none;padding:8px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">💬 Share WhatsApp</button>' +
-    '<button onclick="window.open(\'' + SOCIAL_LINKS.facebook + '\',\'_blank\')" style="background:#1877F2;color:white;border:none;padding:8px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">📘 Share Facebook</button>' +
-    '<button onclick="window.open(\'' + SOCIAL_LINKS.instagram + '\',\'_blank\')" style="background:#FF0080;color:white;border:none;padding:8px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">📸 Share Instagram</button>' +
-    '<button onclick="window.open(\'' + SOCIAL_LINKS.tiktok + '\',\'_blank\')" style="background:black;color:white;border:none;padding:8px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">🎵 Share TikTok</button>' +
-    '<button onclick="bookEvent(\'' + ev.title.replace(/'/g,'') + '\')" style="background:#0F1B3D;color:#FFFF00;border:none;padding:8px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">Book This Event</button>' +
-    '</div>';
-    div.appendChild(d);
-  });
-}
-function shareEventWA(title) {
-  let ev = EVENTS.find(function(e){ return e.title === title; });
-  if (!ev) return;
-  let msg = '🎉 Special Event - FARAJA HOTEL Malindi\n\n' + ev.title + '\nDate: ' + ev.date + '\nPrice: ' + ev.price + '\n\n' + ev.desc + '\n\nFollow us:\nTikTok: ' + SOCIAL_LINKS.tiktok + '\nFacebook: ' + SOCIAL_LINKS.facebook + '\nInstagram: ' + SOCIAL_LINKS.instagram + '\nWhatsApp: 0792485344\n\nBook now at FARAJA HOTEL!';
-  window.open('https://wa.me/' + HOTEL_PHONE + '?text=' + encodeURIComponent(msg), '_blank');
-}
-function bookEvent(title) {
-  setCategory('Facility');
-  document.getElementById('bookingBox').scrollIntoView({behavior:'smooth'});
-  document.getElementById('specialReq').value = 'I want to book for Event: ' + title;
-  toast('Booking for Event: ' + title + ' - Fill Booking Form below');
-}
-function renderAdminEvents() {
-  let div = document.getElementById('adminEventsSection');
-  div.innerHTML = '<h4>🔗 Hotel Social Links - Link Hotel To TikTok, Facebook, Instagram, WhatsApp</h4><p style="font-size:12px;color:#666;">Paste your real hotel links here. Guests will click them to follow and share events.</p>';
-  div.innerHTML += '<div class="row"><div><label>TikTok Link</label><input id="linkTikTok" value="' + (SOCIAL_LINKS.tiktok || '') + '" placeholder="e.g. https://tiktok.com/@farajahotel"></div><div><label>Facebook Link</label><input id="linkFB" value="' + (SOCIAL_LINKS.facebook || '') + '" placeholder="e.g. https://facebook.com/farajahotel"></div></div>';
-  div.innerHTML += '<div class="row"><div><label>Instagram Link</label><input id="linkIG" value="' + (SOCIAL_LINKS.instagram || '') + '" placeholder="e.g. https://instagram.com/farajahotel"></div><div><label>WhatsApp Number</label><input id="linkWA" value="' + (SOCIAL_LINKS.whatsapp || '254792485344') + '" placeholder="e.g. 254792485344"></div></div>';
-  div.innerHTML += '<button onclick="saveSocialLinks()" style="background:#00E676;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;cursor:pointer;">Save Social Links</button>';
-  div.innerHTML += '<h4 style="margin-top:15px;">🎉 Advertise New Special Event - With Photo / Video</h4><p style="font-size:12px;color:#666;">Upload a photo or video for your event. It will show on website and can be shared to TikTok, Facebook, Instagram, WhatsApp.</p>';
-  div.innerHTML += '<div class="row"><div><label>Event Title *</label><input id="evTitle" placeholder="e.g. Christmas Party"></div><div><label>Event Date *</label><input type="date" id="evDate"></div></div>';
-  div.innerHTML += '<div class="row"><div><label>Event Price</label><input id="evPrice" placeholder="e.g. Entry KSh 1,000 or Free Entry"></div><div><label>Event Description *</label><input id="evDesc" placeholder="e.g. Live DJ, Nyama Choma, Dance"></div></div>';
-  div.innerHTML += '<div><label>Upload Event Photo OR Video *</label><input type="file" accept="image/*,video/*" onchange="handleEventMedia(this)"><div id="eventMediaPreview" style="margin-top:8px;"></div><p style="font-size:12px;color:#666;">Or paste Image / Video Link below if you already have it online:</p><input id="evMediaLink" placeholder="e.g. https://.../party.jpg"></div>';
-  div.innerHTML += '<button onclick="addEvent()" style="background:#FF0080;color:white;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;cursor:pointer;margin-top:8px;">Publish Event - Show To Guests + Share To Social</button>';
-  div.innerHTML += '<h4 style="margin-top:15px;">📋 All Events - ' + EVENTS.length + '</h4><div id="adminEventsList"></div>';
-  let list = document.getElementById('adminEventsList');
-  EVENTS.forEach(function(ev, idx){
-    let d = document.createElement('div');
-    d.style.cssText = 'background:#FFFBEB;padding:10px;border-radius:10px;margin-bottom:8px;';
-    let media = ev.mediaType === 'video' ? '<video src="' + ev.media + '" controls style="width:100%;height:120px;object-fit:cover;border-radius:8px;"></video>' : '<img src="' + ev.media + '" style="width:100%;height:120px;object-fit:cover;border-radius:8px;">';
-    d.innerHTML = media + '<b>' + ev.title + ' - ' + ev.date + ' - ' + ev.price + '</b><br>' + ev.desc + '<br><button onclick="deleteEvent(' + idx + ')" style="background:#FF0000;color:white;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Delete Event</button> <button onclick="shareEventWA(\'' + ev.title.replace(/'/g,'') + '\')" style="background:#25D366;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Share To WhatsApp</button>';
-    list.appendChild(d);
-  });
-}
-function saveSocialLinks() {
-  SOCIAL_LINKS = {
-    tiktok: document.getElementById('linkTikTok').value.trim() || "https://tiktok.com",
-    facebook: document.getElementById('linkFB').value.trim() || "https://facebook.com",
-    instagram: document.getElementById('linkIG').value.trim() || "https://instagram.com",
-    whatsapp: document.getElementById('linkWA').value.trim() || "254792485344"
-  };
-  localStorage.setItem('faraja_social', JSON.stringify(SOCIAL_LINKS));
-  updateSocialLinks();
-  toast('Social Links Saved! Guests can now follow hotel on TikTok, Facebook, Instagram.');
-}
-function addEvent() {
-  let title = document.getElementById('evTitle').value.trim();
-  let date = document.getElementById('evDate').value;
-  let price = document.getElementById('evPrice').value.trim() || 'Free Entry';
-  let desc = document.getElementById('evDesc').value.trim();
-  let link = document.getElementById('evMediaLink').value.trim();
-  let media = TEMP_EVENT_MEDIA || link;
-  let type = TEMP_EVENT_MEDIA ? TEMP_EVENT_TYPE : 'image';
-  if (!title || !date || !desc) return alert('Please fill in Event Title + Date + Description');
-  if (!media) return alert('Please upload Event Photo / Video or paste a link');
-  EVENTS.unshift({ title: title, date: date, price: price, desc: desc, media: media, mediaType: type });
-  localStorage.setItem('faraja_events', JSON.stringify(EVENTS));
-  TEMP_EVENT_MEDIA = ''; TEMP_EVENT_TYPE = 'image';
-  renderPublicEvents(); renderAdminEvents();
-  toast('Event Published! Guests can now see it and share to TikTok, Facebook, Instagram, WhatsApp.');
-}
-function deleteEvent(idx) {
-  if (!confirm('Delete this event? It will disappear from Guest side immediately.')) return;
-  EVENTS.splice(idx, 1);
-  localStorage.setItem('faraja_events', JSON.stringify(EVENTS));
-  renderPublicEvents();
-  renderAdminEvents();
-  let publicDiv = document.getElementById('publicEvents');
-  if (publicDiv && EVENTS.length === 0) {
-    publicDiv.innerHTML = '<p style="text-align:center;color:#666;">No special events now. Follow us on TikTok, Facebook, Instagram for new events!</p>';
-  }
-  toast('Event deleted - It has disappeared from Guest side');
-}
-function renderAdminRevenue() {
-  let div = document.getElementById('adminRevenueSection');
-  let paid = BOOKINGS.filter(function(b){ return b.status !== 'Cancelled'; });
-  let totalAll = 0;
-  paid.forEach(function(b){ totalAll += Number(b.total || 0); });
-  let now = new Date();
-  let thisMonthKey = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-  let thisMonthTotal = 0; let thisMonthCount = 0;
-  paid.forEach(function(b){
-    let d = new Date(b.checkIn);
-    let key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-    if (key === thisMonthKey) { thisMonthTotal += Number(b.total || 0); thisMonthCount++; }
-  });
-  let byMonth = {};
-  paid.forEach(function(b){
-    let d = new Date(b.checkIn);
-    if (isNaN(d)) return;
-    let key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-    let label = d.toLocaleString('en', { month: 'long', year: 'numeric' });
-    if (!byMonth[key]) byMonth[key] = { label: label, total: 0, count: 0 };
-    byMonth[key].total += Number(b.total || 0); byMonth[key].count++;
-  });
-  let monthKeys = Object.keys(byMonth).sort().reverse();
-  let byCat = {};
-  paid.forEach(function(b){
-    let c = b.category || 'Unknown';
-    if (!byCat[c]) byCat[c] = { total: 0, count: 0 };
-    byCat[c].total += Number(b.total || 0); byCat[c].count++;
-  });
-  let byPay = {};
-  paid.forEach(function(b){
-    let p = b.pay || 'Unknown';
-    if (p.includes('Paybill')) p = 'Paybill - 247247 - Acc 555555';
-    if (p.includes('Till')) p = 'Till - 454544';
-    if (p.includes('M-Pesa')) p = 'M-Pesa - 0792485344';
-    if (p.includes('Cash')) p = 'Cash - Pay on Arrival';
-    if (!byPay[p]) byPay[p] = { total: 0, count: 0 };
-    byPay[p].total += Number(b.total || 0); byPay[p].count++;
-  });
-  let html = '<h4>💰 Total Monthly Revenue Collection - Admin Only</h4>';
-  html += '<p style="font-size:12px;color:#666;">Cancelled bookings are NOT counted as revenue. Only Confirmed bookings count.</p>';
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;">';
-  html += '<div style="background:#0F1B3D;color:#FFFF00;padding:15px;border-radius:12px;text-align:center;"><div style="font-size:12px;">TOTAL REVENUE - ALL TIME</div><div style="font-size:26px;font-weight:900;">KSh ' + totalAll.toLocaleString() + '</div><div style="font-size:12px;">' + paid.length + ' Confirmed Bookings</div></div>';
-  html += '<div style="background:#00E676;padding:15px;border-radius:12px;text-align:center;"><div style="font-size:12px;">THIS MONTH - ' + now.toLocaleString('en', { month: 'long', year: 'numeric' }) + '</div><div style="font-size:26px;font-weight:900;">KSh ' + thisMonthTotal.toLocaleString() + '</div><div style="font-size:12px;">' + thisMonthCount + ' Bookings This Month</div></div>';
-  html += '</div>';
-  html += '<h4>📅 Revenue Per Month</h4>';
-  if (monthKeys.length === 0) html += '<p style="color:#666;">No revenue yet.</p>';
-  else {
-    monthKeys.forEach(function(k){
-      let m = byMonth[k];
-      html += '<div style="display:flex;justify-content:space-between;padding:10px;border:2px solid #eee;border-radius:10px;margin-bottom:8px;"><b>' + m.label + '</b><span>' + m.count + ' bookings - <b>KSh ' + m.total.toLocaleString() + '</b></span></div>';
-    });
-  }
-  html += '<h4 style="margin-top:12px;">🏨 Revenue Per Category</h4>';
-  for (let c in byCat) {
-    html += '<div style="display:flex;justify-content:space-between;padding:10px;border:2px solid #FFE4F1;border-radius:10px;margin-bottom:8px;"><b>' + c + '</b><span>' + byCat[c].count + ' bookings - <b>KSh ' + byCat[c].total.toLocaleString() + '</b></span></div>';
-  }
-  html += '<h4 style="margin-top:12px;">💳 Revenue Per Payment Method</h4>';
-  for (let p in byPay) {
-    html += '<div style="display:flex;justify-content:space-between;padding:10px;border:2px solid #E6FFFA;border-radius:10px;margin-bottom:8px;"><b>' + p + '</b><span>' + byPay[p].count + ' bookings - <b>KSh ' + byPay[p].total.toLocaleString() + '</b></span></div>';
-  }
-  html += '<div style="margin-top:12px;background:#FFFBEB;padding:12px;border-radius:10px;"><label style="font-size:12px;font-weight:bold;">Filter - Choose Month To See Revenue For That Month</label><input type="month" id="revenueMonthFilter" onchange="filterRevenueByMonth()"><div id="revenueMonthResult" style="margin-top:8px;font-weight:bold;"></div></div>';
-  div.innerHTML = html;
-}
-function filterRevenueByMonth() {
-  let val = document.getElementById('revenueMonthFilter').value;
-  let out = document.getElementById('revenueMonthResult');
-  if (!val) { out.textContent = ''; return; }
-  let paid = BOOKINGS.filter(function(b){ return b.status !== 'Cancelled'; });
-  let total = 0; let count = 0;
-  paid.forEach(function(b){
-    let d = new Date(b.checkIn);
-    let key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-    if (key === val) { total += Number(b.total || 0); count++; }
-  });
-  let d2 = new Date(val + '-01');
-  let label = d2.toLocaleString('en', { month: 'long', year: 'numeric' });
-  out.innerHTML = 'Revenue for ' + label + ': <b>KSh ' + total.toLocaleString() + '</b> - ' + count + ' bookings';
-}
-function setCategory(cat) {
-  CURRENT_CATEGORY = cat;
-  let label = cat === 'Hotel' ? 'Hotel Guest Room' : cat === 'BnB' ? 'Airbnb / BnB' : 'Other Hotel Facility';
-  document.getElementById('bookCategoryDisplay').value = cat;
-  document.getElementById('bookingCategoryLabel').textContent = label + ' - You Can Change Here';
-  document.getElementById('bookingTitle').textContent = label + ' - Booking Form';
-  document.getElementById('hotelSection').style.display = cat === 'Hotel' ? 'block' : 'none';
-  document.getElementById('bnbSection').style.display = cat === 'BnB' ? 'block' : 'none';
-  document.getElementById('facilitySection').style.display = cat === 'Facility' ? 'block' : 'none';
-  let isFac = cat === 'Facility';
-  document.getElementById('roomBookingDates').style.display = isFac ? 'none' : 'block';
-  document.getElementById('facilityBookingDates').style.display = isFac ? 'block' : 'none';
-  fillRoomSelects();
-  if (cat === 'Hotel') document.getElementById('hotelSection').scrollIntoView({behavior:'smooth'});
-  if (cat === 'BnB') document.getElementById('bnbSection').scrollIntoView({behavior:'smooth'});
-  if (cat === 'Facility') document.getElementById('facilitySection').scrollIntoView({behavior:'smooth'});
-  toast('You are now viewing ONLY ' + label);
-}
-function changeCategoryFromBooking(val) {
-  if (!val) return;
-  setCategory(val);
-  document.getElementById('bookCategoryDisplay').value = val;
-}
-function getCurrentCategoryLabel() {
-  if (CURRENT_CATEGORY === 'Hotel') return 'Hotel Guest Room';
-  if (CURRENT_CATEGORY === 'BnB') return 'Airbnb / BnB';
-  if (CURRENT_CATEGORY === 'Facility') return 'Other Hotel Facility';
-  return '';
-}
-function renderRoomCards() {
-  let hotelGrid = document.getElementById('hotelRoomsGrid');
-  let bnbGrid = document.getElementById('bnbRoomsGrid');
-  let facGrid = document.getElementById('facilityGrid');
-  hotelGrid.innerHTML = ''; bnbGrid.innerHTML = ''; facGrid.innerHTML = '';
-  ROOMS_DATA["Hotel Guest Room"].forEach(function(r) {
-    let avail = isAvailable(r.name);
-    let div = document.createElement('div');
-    div.className = 'card' + (avail ? '' : ' unavailable');
-    div.innerHTML = '<img src="' + r.img + '"><div class="card-body"><span class="cat-tag tag-hotel">HOTEL GUEST ROOM ONLY</span><h3>' + r.name + '</h3><p>' + r.desc + '</p><p class="price">KSh ' + r.price + ' / night</p>' + (avail ? '<span class="avail-yes">✅ Available</span>' : '<span class="avail-no">❌ Fully Booked</span>') + '<button class="btn ' + (avail ? 'btn-orange' : 'btn-disabled') + '" ' + (avail ? 'onclick="selectRoom(\'Hotel\',\'' + r.name + '\')"' : 'disabled') + '>' + (avail ? 'Book ' + r.name + ' - Hotel Only' : 'Fully Booked - Cannot Book') + '</button></div>';
-    hotelGrid.appendChild(div);
-  });
-  ROOMS_DATA["Airbnb / BnB"].forEach(function(r) {
-    let avail = isAvailable(r.name);
-    let div = document.createElement('div');
-    div.className = 'card' + (avail ? '' : ' unavailable');
-    div.innerHTML = '<img src="' + r.img + '"><div class="card-body"><span class="cat-tag tag-bnb">AIRBNB / BnB ONLY</span><h3>' + r.name + '</h3><p>' + r.desc + '</p><p class="price">KSh ' + r.price + ' / night</p>' + (avail ? '<span class="avail-yes">✅ Available</span>' : '<span class="avail-no">❌ Fully Booked</span>') + '<button class="btn ' + (avail ? 'btn-green' : 'btn-disabled') + '" ' + (avail ? 'onclick="selectRoom(\'BnB\',\'' + r.name + '\')"' : 'disabled') + '>' + (avail ? 'Book ' + r.name + ' - Airbnb Only' : 'Fully Booked - Cannot Book') + '</button></div>';
-    bnbGrid.appendChild(div);
-  });
-  ROOMS_DATA["Other Hotel Facility"].forEach(function(r) {
-    let avail = isAvailable(r.name);
-    let div = document.createElement('div');
-    div.className = 'card' + (avail ? '' : ' unavailable');
-    div.innerHTML = '<img src="' + r.img + '"><div class="card-body"><span class="cat-tag tag-fac">OTHER HOTEL FACILITY ONLY</span><h3>' + r.name + '</h3><p>' + r.desc + '</p><p class="price">KSh ' + r.price + ' / day</p><p style="font-size:12px;color:#666;">Price is PER DAY - Includes Tables + Chairs + WiFi</p>' + (avail ? '<span class="avail-yes">✅ Available</span>' : '<span class="avail-no">❌ Fully Booked</span>') + '<button class="btn ' + (avail ? 'btn-purple' : 'btn-disabled') + '" ' + (avail ? 'onclick="selectRoom(\'Facility\',\'' + r.name + '\')"' : 'disabled') + '>' + (avail ? 'Book ' + r.name + ' - Facility Only' : 'Fully Booked - Cannot Book') + '</button></div>';
-    facGrid.appendChild(div);
-  });
-  renderSwahiliMenu(); renderAfricanMenu(); renderBeverageMenu(); renderPublicReviews();
-}
-function renderSwahiliMenu() {
-  let div = document.getElementById('swahiliMenu'); div.innerHTML = '';
-  SWAHILI_DISHES.forEach(function(d) {
-    let row = document.createElement('div'); row.className = 'dish-row';
-    row.innerHTML = '<div><b>' + d.name + ' - KSh ' + d.price + '</b><br><span style="font-size:12px;color:#666;">' + d.desc + '</span></div><button onclick="orderDish(\'' + d.name + '\', ' + d.price + ')" style="background:#FF0080;color:white;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;cursor:pointer;">Order</button>';
-    div.appendChild(row);
-  });
-}
-function renderAfricanMenu() {
-  let div = document.getElementById('africanMenu'); div.innerHTML = '';
-  AFRICAN_DISHES.forEach(function(d) {
-    let row = document.createElement('div'); row.className = 'dish-row';
-    row.innerHTML = '<div><b>' + d.name + ' - KSh ' + d.price + '</b><br><span style="font-size:12px;color:#666;">' + d.desc + '</span></div><button onclick="orderDish(\'' + d.name + '\', ' + d.price + ')" style="background:#0F1B3D;color:#FFFF00;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;cursor:pointer;">Order</button>';
-    div.appendChild(row);
-  });
-}
-function filterBeverage(cat) { CURRENT_BEVERAGE_FILTER = cat; renderBeverageMenu(); }
-function renderBeverageMenu() {
-  let div = document.getElementById('beverageMenu'); div.innerHTML = '';
-  let list = BEVERAGES.filter(function(b){ return CURRENT_BEVERAGE_FILTER === 'All' || b.cat === CURRENT_BEVERAGE_FILTER; });
-  list.forEach(function(d) {
-    let row = document.createElement('div'); row.className = 'dish-row';
-    row.innerHTML = '<div><b>' + d.name + ' - KSh ' + d.price + '</b><br><span style="font-size:12px;color:#666;">' + d.desc + ' | Category: ' + d.cat + '</span></div><button onclick="orderBeverage(\'' + d.name + '\', ' + d.price + ')" style="background:#00E676;color:black;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;cursor:pointer;">Order</button>';
-    div.appendChild(row);
-  });
-}
-function orderDish(name, price) {
-  let msg = 'Hello FARAJA HOTEL, I would like to order: ' + name + ' - KSh ' + price + '. Please deliver to my room. My name is: ';
-  window.open('https://wa.me/' + HOTEL_PHONE + '?text=' + encodeURIComponent(msg), '_blank');
-  toast('Ordering: ' + name);
-}
-function orderBeverage(name, price) {
-  let msg = 'Hello FARAJA HOTEL, I am inside my room and I would like to order Beverage: ' + name + ' - KSh ' + price + '. Please deliver to my room. My room number is:  - My name is: ';
-  window.open('https://wa.me/' + HOTEL_PHONE + '?text=' + encodeURIComponent(msg), '_blank');
-  toast('Ordering Beverage: ' + name);
-}
-function openTaxiBooking(route) {
-  document.getElementById('taxiModal').classList.add('show');
-  if (route === 'Hotel To Malindi Airport') document.getElementById('taxiRoute').value = 'Hotel To Malindi Airport - KSh 1,000';
-  if (route === 'Malindi Airport To Hotel') document.getElementById('taxiRoute').value = 'Malindi Airport To Hotel - KSh 1,000';
-}
-function closeTaxi() { document.getElementById('taxiModal').classList.remove('show'); }
-function confirmTaxiBooking() {
-  let name = document.getElementById('taxiName').value.trim();
-  let phone = document.getElementById('taxiPhone').value.trim();
-  let route = document.getElementById('taxiRoute').value;
-  let passengers = document.getElementById('taxiPassengers').value;
-  let date = document.getElementById('taxiDate').value;
-  let time = document.getElementById('taxiTime').value;
-  let flight = document.getElementById('taxiFlight').value.trim();
-  let room = document.getElementById('taxiRoom').value.trim();
-  let note = document.getElementById('taxiNote').value.trim();
-  if (!name || !phone || !date) return alert('Please fill in Name + Phone + Taxi Date');
-  let price = 'KSh 1,000';
-  if (route.includes('Round Trip')) price = 'KSh 2,000';
-  if (route.includes('Price On Request')) price = 'Price On Request - Hotel Will Confirm';
-  let msg = 'Hello FARAJA HOTEL, I would like to book a TAXI to Malindi Airport - ON REQUEST\n\nName: ' + name + '\nPhone: ' + phone + '\nRoute: ' + route + '\nPrice: ' + price + '\nPassengers: ' + passengers + '\nDate: ' + date + '\nTime: ' + time + '\nFlight Number: ' + (flight || '-') + '\nRoom Number: ' + (room || '-') + '\nSpecial Request: ' + (note || '-') + '\n\nPlease confirm my taxi. Thank you!';
-  window.open('https://wa.me/' + HOTEL_PHONE + '?text=' + encodeURIComponent(msg), '_blank');
-  closeTaxi(); toast('Taxi Request Sent! Hotel will confirm on WhatsApp.');
-}
-function openServiceBooking(service) {
-  CURRENT_SERVICE = service;
-  document.getElementById('serviceTitle').textContent = 'Book ' + service + ' - Select Date & Time';
-  document.getElementById('spaOptions').style.display = service === 'Spa' ? 'block' : 'none';
-  document.getElementById('gymOptions').style.display = service === 'Gym' ? 'block' : 'none';
-  let times = document.getElementById('serviceTime'); times.innerHTML = '';
-  if (service === 'Gym') {
-    ['Morning - 5:00 AM - 10:00 AM','Midday - 10:00 AM - 1:00 PM','Afternoon - 1:00 PM - 4:00 PM','Evening - 4:00 PM - 7:00 PM','Night - 7:00 PM - 10:00 PM'].forEach(function(t){ let o=document.createElement('option'); o.text=t; times.appendChild(o); });
-  } else {
-    ['Morning - 8:00 AM - 11:00 AM','Midday - 11:00 AM - 2:00 PM','Afternoon - 2:00 PM - 5:00 PM','Evening - 5:00 PM - 8:00 PM'].forEach(function(t){ let o=document.createElement('option'); o.text=t; times.appendChild(o); });
-  }
-  document.getElementById('serviceModal').classList.add('show');
-}
-function closeService() { document.getElementById('serviceModal').classList.remove('show'); }
-function confirmServiceBooking() {
-  let name = document.getElementById('serviceName').value.trim();
-  let phone = document.getElementById('servicePhone').value.trim();
-  let date = document.getElementById('serviceDate').value;
-  let time = document.getElementById('serviceTime').value;
-  if (!name || !phone || !date) return alert('Please fill in Name + Phone + Date');
-  let detail = CURRENT_SERVICE === 'Spa' ? document.getElementById('spaType').value : document.getElementById('gymType').value;
-  let msg = 'Hello FARAJA HOTEL, I would like to book ' + CURRENT_SERVICE + '\nName: ' + name + '\nPhone: ' + phone + '\nDate: ' + date + '\nTime: ' + time + '\nService: ' + detail + '\nI am staying at the hotel.';
-  window.open('https://wa.me/' + HOTEL_PHONE + '?text=' + encodeURIComponent(msg), '_blank');
-  closeService(); toast(CURRENT_SERVICE + ' Booked for ' + date + ' - ' + time);
-}
-function openAdmin() {
-  document.getElementById('adminContent').style.display = 'none';
-  document.getElementById('adminPass').value = '';
-  document.getElementById('adminModal').classList.add('show');
-}
-function closeAdmin() { document.getElementById('adminModal').classList.remove('show'); }
-function unlockAdmin() {
-  ADMIN_PASSWORD = localStorage.getItem('faraja_admin_pass') || "1234";
-  let pass = document.getElementById('adminPass').value.trim();
-  if (pass !== ADMIN_PASSWORD) { alert('Wrong Admin Password. If you forgot, click Forgot Password below and use your Admin ID No.'); return; }
-  TEMP_AVAILABILITY = JSON.parse(JSON.stringify(AVAILABILITY));
-  document.getElementById('adminContent').style.display = 'block';
-  showAdminTab('avail'); renderAdminAvail(); renderAdminRooms(); renderAdminBookings(); renderAdminReviews(); renderAdminRevenue(); renderAdminEvents();
-  setTimeout(function(){
-    let idField = document.getElementById('adminIDNo');
-    if (idField) idField.value = localStorage.getItem('faraja_admin_id') || "";
-    let info = document.getElementById('adminSecurityInfo');
-    if (info) info.textContent = localStorage.getItem('faraja_admin_id') ? 'Admin ID No is saved: ' + localStorage.getItem('faraja_admin_id') + ' - Keep it secret.' : 'No Admin ID No saved yet. Please set your ID No now so you can reset password later.';
-  }, 100);
-  toast('Admin Unlocked - Welcome!');
-}
-function showAdminTab(tab) {
-  ['Avail','Rooms','Bookings','Reviews','Revenue','Events'].forEach(function(t){
-    let btn = document.getElementById('tab' + t);
-    if (btn) btn.classList.remove('active');
-  });
-  document.getElementById('adminAvailSection').style.display = 'none';
-  document.getElementById('adminRoomsSection').style.display = 'none';
-  document.getElementById('adminBookingsSection').style.display = 'none';
-  document.getElementById('adminReviewsSection').style.display = 'none';
-  document.getElementById('adminRevenueSection').style.display = 'none';
-  document.getElementById('adminEventsSection').style.display = 'none';
-  if (tab === 'avail') { document.getElementById('tabAvail').classList.add('active'); document.getElementById('adminAvailSection').style.display = 'block'; }
-  if (tab === 'rooms') { document.getElementById('tabRooms').classList.add('active'); document.getElementById('adminRoomsSection').style.display = 'block'; renderAdminRooms(); }
-  if (tab === 'bookings') { document.getElementById('tabBookings').classList.add('active'); document.getElementById('adminBookingsSection').style.display = 'block'; renderAdminBookings(); }
-  if (tab === 'reviews') { document.getElementById('tabReviews').classList.add('active'); document.getElementById('adminReviewsSection').style.display = 'block'; renderAdminReviews(); }
-  if (tab === 'revenue') { document.getElementById('tabRevenue').classList.add('active'); document.getElementById('adminRevenueSection').style.display = 'block'; renderAdminRevenue(); }
-  if (tab === 'events') { document.getElementById('tabEvents').classList.add('active'); document.getElementById('adminEventsSection').style.display = 'block'; renderAdminEvents(); }
-}
-function renderAdminAvail() {
-  let div = document.getElementById('adminAvailSection');
-  div.innerHTML = '<h4>🏨 Hotel Guest Rooms - Availability</h4>';
-  ROOMS_DATA["Hotel Guest Room"].forEach(function(r) {
-    let avail = TEMP_AVAILABILITY[r.name] !== false;
-    let row = document.createElement('div'); row.className = 'toggle-row';
-    row.innerHTML = '<div><b>' + r.name + ' - KSh ' + r.price + '</b><br><span style="font-size:12px;color:#666;" id="label-' + r.name.replace(/ /g,'_') + '">' + (avail ? 'Available' : 'Fully Booked') + '</span></div><div class="switch ' + (avail ? 'on' : '') + '" onclick="toggleTempAvail(this, \'' + r.name + '\')"></div>';
-    div.appendChild(row);
-  });
-  let h2 = document.createElement('h4'); h2.textContent = '🏠 Airbnb / BnB - Availability'; h2.style.marginTop = '15px'; div.appendChild(h2);
-  ROOMS_DATA["Airbnb / BnB"].forEach(function(r) {
-    let avail = TEMP_AVAILABILITY[r.name] !== false;
-    let row = document.createElement('div'); row.className = 'toggle-row';
-    row.innerHTML = '<div><b>' + r.name + ' - KSh ' + r.price + '</b><br><span style="font-size:12px;color:#666;" id="label-' + r.name.replace(/ /g,'_') + '">' + (avail ? 'Available' : 'Fully Booked') + '</span></div><div class="switch ' + (avail ? 'on' : '') + '" onclick="toggleTempAvail(this, \'' + r.name + '\')"></div>';
-    div.appendChild(row);
-  });
-  let h3 = document.createElement('h4'); h3.textContent = '🎉 Other Hotel Facilities - Availability'; h3.style.marginTop = '15px'; div.appendChild(h3);
-  ROOMS_DATA["Other Hotel Facility"].forEach(function(r) {
-    let avail = TEMP_AVAILABILITY[r.name] !== false;
-    let row = document.createElement('div'); row.className = 'toggle-row';
-    row.innerHTML = '<div><b>' + r.name + ' - KSh ' + r.price + ' / Day</b><br><span style="font-size:12px;color:#666;" id="label-' + r.name.replace(/ /g,'_') + '">' + (avail ? 'Available' : 'Fully Booked') + '</span></div><div class="switch ' + (avail ? 'on' : '') + '" onclick="toggleTempAvail(this, \'' + r.name + '\')"></div>';
-    div.appendChild(row);
-  });
-}
-function toggleTempAvail(el, roomName) {
-  el.classList.toggle('on');
-  let isOn = el.classList.contains('on');
-  TEMP_AVAILABILITY[roomName] = isOn;
-  let label = document.getElementById('label-' + roomName.replace(/ /g,'_'));
-  if (label) label.textContent = isOn ? 'Available' : 'Fully Booked';
-}
-function renderAdminRooms() {
-  let div = document.getElementById('adminRoomsSection');
-  div.innerHTML = '<h4>🏨 Hotel Guest Rooms - Status</h4>';
-  ROOMS_DATA["Hotel Guest Room"].forEach(function(r) {
-    let avail = isAvailable(r.name); let count = getBookingsForRoom(r.name).length;
-    let row = document.createElement('div'); row.className = 'toggle-row';
-    row.innerHTML = '<div><b>' + r.name + ' - Room ' + ROOM_NUMBERS[r.name] + '</b><br><span style="font-size:12px;">' + (avail ? '✅ Available' : '❌ Fully Booked - Blocked') + ' | Active Bookings: ' + count + '</span></div><span style="background:' + (avail ? '#00E676' : '#FF0000') + ';color:' + (avail ? 'black' : 'white') + ';padding:6px 12px;border-radius:15px;font-weight:bold;font-size:12px;">' + (avail ? 'AVAILABLE' : 'BOOKED / BLOCKED') + '</span>';
-    div.appendChild(row);
-  });
-  let h2 = document.createElement('h4'); h2.textContent = '🏠 Airbnb / BnB - Status'; h2.style.marginTop = '15px'; div.appendChild(h2);
-  ROOMS_DATA["Airbnb / BnB"].forEach(function(r) {
-    let avail = isAvailable(r.name); let count = getBookingsForRoom(r.name).length;
-    let row = document.createElement('div'); row.className = 'toggle-row';
-    row.innerHTML = '<div><b>' + r.name + ' - Unit ' + ROOM_NUMBERS[r.name] + '</b><br><span style="font-size:12px;">' + (avail ? '✅ Available' : '❌ Fully Booked - Blocked') + ' | Active Bookings: ' + count + '</span></div><span style="background:' + (avail ? '#00E676' : '#FF0000') + ';color:' + (avail ? 'black' : 'white') + ';padding:6px 12px;border-radius:15px;font-weight:bold;font-size:12px;">' + (avail ? 'AVAILABLE' : 'BOOKED / BLOCKED') + '</span>';
-    div.appendChild(row);
-  });
-  let h3 = document.createElement('h4'); h3.textContent = '🎉 Other Hotel Facilities - Status'; h3.style.marginTop = '15px'; div.appendChild(h3);
-  ROOMS_DATA["Other Hotel Facility"].forEach(function(r) {
-    let avail = isAvailable(r.name); let count = getBookingsForRoom(r.name).length;
-    let row = document.createElement('div'); row.className = 'toggle-row';
-    row.innerHTML = '<div><b>' + r.name + ' - KSh ' + r.price + ' / Day</b><br><span style="font-size:12px;">' + (avail ? '✅ Available' : '❌ Fully Booked - Blocked') + ' | Active Bookings: ' + count + '</span></div><span style="background:' + (avail ? '#00E676' : '#FF0000') + ';color:' + (avail ? 'black' : 'white') + ';padding:6px 12px;border-radius:15px;font-weight:bold;font-size:12px;">' + (avail ? 'AVAILABLE' : 'BOOKED / BLOCKED') + '</span>';
-    div.appendChild(row);
-  });
-}
-function renderAdminBookings() {
-  let div = document.getElementById('adminBookingsSection');
-  div.innerHTML = '<h4>📋 All Bookings - Total: ' + BOOKINGS.length + ' - Rooms + Facilities - Copy Retained Here</h4><p style="font-size:12px;color:#666;">Admin only - Guests cannot see this list. Every receipt is retained here.</p>';
-  if (BOOKINGS.length === 0) { div.innerHTML += '<p style="text-align:center;color:#666;margin-top:10px;">No bookings yet.</p>'; return; }
-  BOOKINGS.forEach(function(b, idx) {
-    let d = document.createElement('div');
-    d.style.cssText = 'background:#FFFBEB;padding:12px;border-radius:10px;margin-bottom:8px;border:1px solid #eee;';
-    let dateLine = b.category === 'Other Hotel Facility' ? 'Facility Date: ' + b.checkIn + ' to ' + b.checkOut + ' (' + b.nights + ' days) | Time: ' + (b.reqCheckInTime || '') + ' to ' + (b.reqCheckOutTime || '') + ' | Purpose: ' + (b.facPurpose || '-') : 'Check-in: ' + b.checkIn + ' (' + (b.reqCheckInTime || 'Standard') + ') | Check-out: ' + b.checkOut + ' (' + (b.reqCheckOutTime || 'Standard') + ') | ' + b.nights + ' nights';
-    d.innerHTML = '<b>' + b.id + ' - ' + b.name + ' - ' + (b.status || 'Confirmed') + '</b><br>Category: ' + (b.category || '') + ' | Room / Facility: ' + b.room + ' - Room ' + b.roomNo + '<br>Phone: ' + b.phone + ' | ID: ' + b.idNo + '<br>' + dateLine + '<br>Total: KSh ' + b.total + ' | ' + b.pay + ' | Code: ' + b.code + '<br>Special Request: ' + (b.req || '-') + '<br><div style="background:white;padding:10px;border-radius:8px;margin-top:8px;"><b>Admin - Adjust Check-in / Check-out:</b><br><label style="font-size:12px;">New Check-in / Start Date</label><input type="date" id="adminCin-' + idx + '" value="' + b.checkIn + '"><label style="font-size:12px;">New Check-out / End Date</label><input type="date" id="adminCout-' + idx + '" value="' + b.checkOut + '"><button onclick="adminAdjustDates(' + idx + ')" style="background:#00E676;border:none;padding:10px;border-radius:8px;font-weight:bold;width:100%;margin-top:6px;cursor:pointer;">Save New Dates</button></div><button onclick="adminCancelBooking(\'' + b.id + '\')" style="background:#FF0000;color:white;border:none;padding:8px 12px;border-radius:8px;margin-top:6px;cursor:pointer;">Cancel This Booking</button> <button onclick="showReceiptById(\'' + b.id + '\')" style="background:#0F1B3D;color:white;border:none;padding:8px 12px;border-radius:8px;margin-top:6px;cursor:pointer;">View Receipt - Admin Copy</button>';
-    div.appendChild(d);
-  });
-}
-function adminAdjustDates(idx) {
-  let b = BOOKINGS[idx];
-  let newCin = document.getElementById('adminCin-' + idx).value;
-  let newCout = document.getElementById('adminCout-' + idx).value;
-  if (!newCin || !newCout) return alert('Please select both dates');
-  let nights = b.category === 'Other Hotel Facility' ? Math.round((new Date(newCout) - new Date(newCin)) / (1000 * 60 * 60 * 24) + 1 : Math.round((new Date(newCout) - new Date(newCin)) / (1000 * 60 * 60 * 24));
-  if (nights <= 0) return alert('Check-out must be after Check-in');
-  b.checkIn = newCin; b.checkOut = newCout; b.nights = nights; b.total = b.price * nights;
-  localStorage.setItem('faraja_bookings', JSON.stringify(BOOKINGS));
-  renderAdminBookings(); toast('Dates updated for ' + b.id + ' - New Total KSh ' + b.total);
-}
-function adminCancelBooking(id) {
-  if (!confirm('Are you sure you want to cancel booking ' + id + '?')) return;
-  let b = BOOKINGS.find(function(x){ return x.id === id; });
-  if (b) b.status = 'Cancelled';
-  localStorage.setItem('faraja_bookings', JSON.stringify(BOOKINGS));
-  renderAdminBookings(); renderAdminRooms(); renderRoomCards(); toast('Booking ' + id + ' Cancelled');
-}
-function saveAvailability() {
-  AVAILABILITY = JSON.parse(JSON.stringify(TEMP_AVAILABILITY));
-  localStorage.setItem('faraja_availability', JSON.stringify(AVAILABILITY));
-  renderRoomCards(); renderAdminRooms(); toast('Availability Saved! Password worked.');
-}
-function resetAvailability() {
-  TEMP_AVAILABILITY = JSON.parse(JSON.stringify(DEFAULT_AVAILABILITY));
-  AVAILABILITY = JSON.parse(JSON.stringify(DEFAULT_AVAILABILITY));
-  localStorage.setItem('faraja_availability', JSON.stringify(AVAILABILITY));
-  renderAdminAvail(); renderRoomCards(); toast('All rooms set to Available');
-}
-function fillRoomSelects() {
-  let bookRoom = document.getElementById('bookRoom');
-  bookRoom.innerHTML = '';
-  if (!CURRENT_CATEGORY) {
-    let o2 = document.createElement('option'); o2.text = 'Please Choose Hotel OR Airbnb OR Facilities First'; bookRoom.appendChild(o2); return;
-  }
-  let catLabel = getCurrentCategoryLabel();
-  ROOMS_DATA[catLabel].forEach(function(r) {
-    let o2 = document.createElement('option');
-    o2.text = r.label + (isAvailable(r.name) ? ' - Available' : ' - Fully Booked');
-    o2.value = r.label; o2.disabled = !isAvailable(r.name);
-    bookRoom.appendChild(o2);
-  });
-  updateTotal();
-}
-function getPrice(roomText) {
-  let all = ROOMS_DATA["Hotel Guest Room"].concat(ROOMS_DATA["Airbnb / BnB"]).concat(ROOMS_DATA["Other Hotel Facility"]);
-  for (let i = 0; i < all.length; i++) { if (roomText.includes(all[i].name)) return all[i].price; }
-  return 2000;
-}
-function getRoomName(roomText) {
-  let all = ROOMS_DATA["Hotel Guest Room"].concat(ROOMS_DATA["Airbnb / BnB"]).concat(ROOMS_DATA["Other Hotel Facility"]);
-  for (let i = 0; i < all.length; i++) { if (roomText.includes(all[i].name)) return all[i].name; }
-  return 'Single';
-}
-function selectRoom(category, type) {
-  if (!isAvailable(type)) return alert('Sorry, ' + type + ' is Fully Booked. Please choose another.');
-  setCategory(category);
-  let catLabel = getCurrentCategoryLabel();
-  let all = ROOMS_DATA[catLabel];
-  for (let i = 0; i < all.length; i++) { if (all[i].name === type) { document.getElementById('bookRoom').value = all[i].label; } }
-  updateTotal();
-  document.getElementById('bookingBox').scrollIntoView({behavior: 'smooth'});
-  toast('You selected: ' + catLabel + ' - ' + type);
-}
-function updateTotal() {
-  let room = document.getElementById('bookRoom').value;
-  let cat = getCurrentCategoryLabel();
-  let price = getPrice(room);
-  let roomName = getRoomName(room);
-  let btn = document.getElementById('confirmBtn');
-  if (room && room.indexOf('Please Choose') === -1 && !isAvailable(roomName)) {
-    document.getElementById('bookingTotal').innerHTML = '❌ ' + roomName + ' is Fully Booked. Please choose another in ' + cat;
-    btn.disabled = true; btn.classList.add('btn-disabled'); btn.textContent = 'Fully Booked - Cannot Book'; return;
-  }
-  btn.disabled = false; btn.classList.remove('btn-disabled'); btn.textContent = 'Confirm Booking - Get Receipt';
-  if (CURRENT_CATEGORY === 'Facility') {
-    let cin = document.getElementById('bookFacStart').value;
-    let cout = document.getElementById('bookFacEnd').value;
-    if (!cin || !cout) { document.getElementById('bookingTotal').textContent = 'TOTAL: Select Facility Start Date and End Date to see total'; return; }
-    let days = Math.round((new Date(cout) - new Date(cin)) / (1000 * 60 * 60 * 24)) + 1;
-    if (days <= 0) { document.getElementById('bookingTotal').textContent = 'End Date must be after Start Date'; return; }
-    let total = price * days;
-    document.getElementById('bookingTotal').innerHTML = cat + ' ONLY - ' + getRoomName(room) + ' - ' + days + ' days x KSh ' + price + ' / day = <b>TOTAL: KSh ' + total + '</b>';
-  } else {
-    let cin = document.getElementById('bookCheckIn').value;
-    let cout = document.getElementById('bookCheckOut').value;
-    if (!cin || !cout) { document.getElementById('bookingTotal').textContent = 'TOTAL: Select dates to see total'; return; }
-    let nights = Math.round((new Date(cout) - new Date(cin)) / (1000 * 60 * 60 * 24));
-    if (nights <= 0) { document.getElementById('bookingTotal').textContent = 'Check-out must be after Check-in'; return; }
-    let total = price * nights;
-    document.getElementById('bookingTotal').innerHTML = cat + ' ONLY - ' + getRoomName(room) + ' - ' + nights + ' nights x KSh ' + price + ' = <b>TOTAL: KSh ' + total + '</b>';
-  }
-  let pay = document.getElementById('payMethod').value;
-  let info = '';
-  if (pay.includes('Paybill')) info = 'Paybill: 247247 - Account: 555555 - ' + HOTEL_NAME;
-  if (pay.includes('Till')) info = 'Till: 454544 - ' + HOTEL_NAME;
-  if (pay.includes('M-Pesa')) info = 'M-Pesa: 0792485344 - Send to 0792485344 - ' + HOTEL_NAME;
-  if (pay.includes('Cash')) info = 'Pay on arrival at the hotel - Cash';
-  document.getElementById('payInfo').textContent = info;
-}
-function confirmBooking() {
-  if (!CURRENT_CATEGORY) return alert('Please choose Hotel OR Airbnb OR Facilities first.');
-  let name = document.getElementById('custName').value.trim();
-  let phone = document.getElementById('custPhone').value.trim();
-  let id = document.getElementById('custID').value.trim();
-  let email = document.getElementById('custEmail').value.trim();
-  let roomText = document.getElementById('bookRoom').value;
-  let cat = getCurrentCategoryLabel();
-  let guests = document.getElementById('bookGuests').value;
-  let pay = document.getElementById('payMethod').value;
-  let code = document.getElementById('payCode').value.trim();
-  let req = document.getElementById('specialReq').value.trim();
-  if (!name || !phone || !id) return alert('Please fill in Name + Phone + ID / Passport');
-  let cin, cout, nights, reqCinTime, reqCoutTime, facPurpose = '-', total, price;
-  let roomName = getRoomName(roomText);
-  if (!isAvailable(roomName)) return alert('Sorry, ' + roomName + ' is Fully Booked. Please choose another in ' + cat);
-  price = getPrice(roomText);
-  if (CURRENT_CATEGORY === 'Facility') {
-    cin = document.getElementById('bookFacStart').value;
-    cout = document.getElementById('bookFacEnd').value;
-    reqCinTime = document.getElementById('facStartTime').value;
-    reqCoutTime = document.getElementById('facEndTime').value;
-    facPurpose = document.getElementById('facPurpose').value;
-    guests = document.getElementById('facPeople').value;
-    if (!cin || !cout) return alert('Please select Facility Start Date and End Date');
-    nights = Math.round((new Date(cout) - new Date(cin)) / (1000 * 60 * 60 * 24)) + 1;
-    if (nights <= 0) return alert('End Date must be after Start Date');
-  } else {
-    cin = document.getElementById('bookCheckIn').value;
-    cout = document.getElementById('bookCheckOut').value;
-    reqCinTime = document.getElementById('reqCheckInTime').value;
-    reqCoutTime = document.getElementById('reqCheckOutTime').value;
-    if (!cin || !cout) return alert('Please select Check-in and Check-out');
-    nights = Math.round((new Date(cout) - new Date(cin)) / (1000 * 60 * 60 * 24));
-    if (nights <= 0) return alert('Check-out must be after Check-in');
-  }
-  total = price * nights;
-  ROOM_NUMBERS[roomName] = ROOM_NUMBERS[roomName] + 1;
-  let roomNo = ROOM_NUMBERS[roomName];
-  let bookingId = 'BK-' + Date.now().toString().slice(-5);
-  let booking = { id: bookingId, name: name, phone: phone, idNo: id, email: email, checkIn: cin, checkOut: cout, nights: nights, reqCheckInTime: reqCinTime, reqCheckOutTime: reqCoutTime, facPurpose: facPurpose, category: cat, room: roomName, roomNo: roomNo, guests: guests, price: price, total: total, pay: pay, code: code || '-', req: req || '-', date: new Date().toLocaleString(), status: 'Confirmed' };
-  BOOKINGS.unshift(booking);
-  localStorage.setItem('faraja_bookings', JSON.stringify(BOOKINGS));
-  showReceipt(booking);
-  toast('Booking Confirmed! ' + bookingId + ' - ' + cat);
-}
-function viewMyBookings() {
-  let phone = document.getElementById('myPhoneLookup').value.trim();
-  let id = document.getElementById('myIDLookup').value.trim();
-  let div = document.getElementById('myBookingsPrivate');
-  if (!phone || !id) { div.innerHTML = '<p style="color:red;">Please enter your Phone + ID to see your bookings.</p>'; return; }
-  let mine = BOOKINGS.filter(function(b){ return b.phone.replace(/\s/g,'') === phone.replace(/\s/g,'') && String(b.idNo) === String(id); });
-  if (mine.length === 0) { div.innerHTML = '<p>No bookings found for this Phone + ID. Check your details.</p>'; return; }
-  div.innerHTML = '<h4>Your Bookings - Private - Only You Can See This</h4>';
-  mine.forEach(function(b){
-    let d = document.createElement('div');
-    d.style.cssText = 'background:#FFFBEB;padding:10px;border-radius:10px;margin-bottom:8px;';
-    let dateLine = b.category === 'Other Hotel Facility' ? 'Facility: ' + b.checkIn + ' to ' + b.checkOut + ' - ' + b.nights + ' days' : 'Check-in: ' + b.checkIn + ' (' + (b.reqCheckInTime || 'Standard') + ') | Check-out: ' + b.checkOut + ' (' + (b.reqCheckOutTime || 'Standard') + ') | ' + b.nights + ' nights';
-    d.innerHTML = '<b>' + b.id + ' - ' + b.name + ' - ' + (b.status || 'Confirmed') + '</b><br>' + b.category + ' - ' + b.room + '<br>' + dateLine + '<br>Total: KSh ' + b.total + ' | ' + b.pay + '<br><button onclick="showReceiptById(\'' + b.id + '\')" style="background:#0F1B3D;color:white;border:none;padding:8px 12px;border-radius:8px;margin-top:6px;cursor:pointer;">View My Receipt</button> <button onclick="guestCancelBooking(\'' + b.id + '\')" style="background:#FF0000;color:white;border:none;padding:8px 12px;border-radius:8px;margin-top:6px;cursor:pointer;">Cancel My Booking</button>';
-    div.appendChild(d);
-  });
-}
-function guestCancelBooking(id) {
-  if (!confirm('Are you sure you want to cancel your booking ' + id + '?')) return;
-  let b = BOOKINGS.find(function(x){ return x.id === id; });
-  if (b) b.status = 'Cancelled';
-  localStorage.setItem('faraja_bookings', JSON.stringify(BOOKINGS));
-  viewMyBookings(); toast('Your booking ' + id + ' has been cancelled');
-}
-function makeReceipt(b) {
-  let html = '<div style="text-align:center;"><b>' + HOTEL_NAME + '</b><br>' + HOTEL_LOCATION + '<br>Hotel + Airbnb + Facilities<br>Phone: ' + HOTEL_MPESA + '<br>Email: ' + HOTEL_EMAIL + '</div>';
-  html += '<div style="border-top:1px dashed black;margin:8px 0;"></div>';
-  html += 'RECEIPT - BOOKING ' + (b.status || 'CONFIRMED') + '<br>';
-  html += 'Booking ID: ' + b.id + '<br>Date: ' + b.date + '<br>';
-  html += '<div style="border-top:1px dashed black;margin:8px 0;"></div>';
-  html += '<b>GUEST CONTACT:</b><br>';
-  html += 'Name: ' + b.name + '<br>Phone: ' + b.phone + '<br>ID / Passport: ' + b.idNo + '<br>Email: ' + (b.email || '-') + '<br>';
-  html += '<div style="border-top:1px dashed black;margin:8px 0;"></div>';
-  html += '<b>HOTEL CONTACT:</b><br>';
-  html += 'Hotel: ' + HOTEL_NAME + '<br>Phone / WhatsApp: ' + HOTEL_MPESA + '<br>Email: ' + HOTEL_EMAIL + '<br>Location: ' + HOTEL_LOCATION + '<br>';
-  html += '<div style="border-top:1px dashed black;margin:8px 0;"></div>';
-  html += '<b>BOOKING DETAILS:</b><br>';
-  html += 'Category: ' + (b.category || '') + '<br>Room / Facility: ' + b.room + '<br>Number: ' + b.roomNo + '<br>Guests / People: ' + b.guests + '<br>';
-  if (b.category === 'Other Hotel Facility') html += 'Purpose: ' + (b.facPurpose || '-') + '<br>';
-  html += '<div style="border-top:1px dashed black;margin:8px 0;"></div>';
-  if (b.category === 'Other Hotel Facility') {
-    html += '<b>FACILITY DATES & TIMES:</b><br>';
-    html += 'Start Date: ' + b.checkIn + ' - ' + (b.reqCheckInTime || '') + '<br>End Date: ' + b.checkOut + ' - ' + (b.reqCheckOutTime || '') + '<br>Days: ' + b.nights + ' days<br>';
-  } else {
-    html += '<b>DATES & TIMES:</b><br>';
-    html += 'Check-in: ' + b.checkIn + ' - ' + (b.reqCheckInTime || 'Standard - 12:00 PM') + '<br>Check-out: ' + b.checkOut + ' - ' + (b.reqCheckOutTime || 'Standard - 10:00 AM') + '<br>Nights: ' + b.nights + ' nights<br>';
-  }
-  html += '<div style="border-top:1px dashed black;margin:8px 0;"></div>';
-  let unit = b.category === 'Other Hotel Facility' ? 'days' : 'nights';
-  html += 'Price: KSh ' + b.price + ' x ' + b.nights + ' ' + unit + '<br>';
-  html += '<b>TOTAL: KSh ' + b.total + '</b><br>';
-  html += 'Payment: ' + b.pay + ' | Code: ' + b.code + '<br>';
-  html += 'Special Request: ' + b.req + '<br>';
-  html += '<div style="border-top:1px dashed black;margin:8px 0;"></div>';
-  html += '<div style="text-align:center;">Thank you for booking with FARAJA HOTEL<br>Welcome Again!<br>WhatsApp Hotel: ' + HOTEL_MPESA + '<br>Paybill 247247 - Acc 555555 | Till 454544 | M-Pesa 0792485344</div>';
-  return html;
-}
-function showReceipt(b) {
-  LAST_BOOKING = b;
-  document.getElementById('receiptContent').innerHTML = makeReceipt(b);
-  document.getElementById('receiptModal').classList.add('show');
-}
-function showReceiptById(id) {
-  let b = BOOKINGS.find(function(x) { return x.id === id; });
-  if (b) showReceipt(b);
-}
-function closeReceipt() { document.getElementById('receiptModal').classList.remove('show'); }
-function sendReceiptWA() {
-  if (!LAST_BOOKING) return alert('No receipt');
-  let b = LAST_BOOKING;
-  let text = 'Thank you for booking with FARAJA HOTEL\n\nRECEIPT - ' + HOTEL_NAME + '\nBooking: ' + b.id + '\n\nGUEST CONTACT:\nName: ' + b.name + '\nPhone: ' + b.phone + '\nID: ' + b.idNo + '\n\nHOTEL CONTACT:\nHotel: ' + HOTEL_NAME + '\nPhone: ' + HOTEL_MPESA + '\nEmail: ' + HOTEL_EMAIL + '\nLocation: ' + HOTEL_LOCATION + '\n\nBOOKING DETAILS:\nCategory: ' + b.category + '\nRoom / Facility: ' + b.room + '\nGuests: ' + b.guests + '\n\nDATES:\nStart: ' + b.checkIn + ' - ' + (b.reqCheckInTime || '') + '\nEnd: ' + b.checkOut + ' - ' + (b.reqCheckOutTime || '') + '\nDays / Nights: ' + b.nights + '\n\nTOTAL: KSh ' + b.total + '\nPayment: ' + b.pay + ' | Code: ' + b.code + '\nPayment Details: Paybill 247247 - Acc 555555 | Till 454544 | M-Pesa 0792485344\n\nThank you for booking with FARAJA HOTEL - Welcome Again!\n\nNOTE: A copy is also retained in Admin Side.';
-  let phone = String(b.phone).replace(/\D/g, '');
-  if (phone.indexOf('0') === 0) phone = '254' + phone.slice(1);
-  if (phone.length < 10) return alert('Guest phone number is not valid. Please check the phone number you entered: ' + b.phone);
-  window```js
-.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank');
-  toast('Receipt sent to YOUR WhatsApp - Guest: ' + b.phone + ' - Copy kept in Admin');
-}
-function downloadReceiptImage() {
-  if (!LAST_BOOKING) return alert('No receipt');
-  let b = LAST_BOOKING;
-  let canvas = document.createElement('canvas');
-  canvas.width = 600; canvas.height = 980;
-  let ctx = canvas.getContext('2d');
-  ctx.fillStyle = 'white'; ctx.fillRect(0, 0, 600, 980);
-  ctx.fillStyle = '#FF0080'; ctx.fillRect(0, 0, 600, 110);
-  ctx.fillStyle = 'white'; ctx.font = 'bold 32px Arial'; ctx.textAlign = 'center';
-  ctx.fillText('FARAJA HOTEL', 300, 45);
-  ctx.font = '16px Arial';
-  ctx.fillText('Malindi Town | Phone: 0792485344', 300, 72);
-  ctx.fillText('Email: info@farajahotel.com', 300, 95);
-  ctx.fillStyle = 'black'; ctx.textAlign = 'left'; ctx.font = 'bold 20px Arial';
-  ctx.fillText('RECEIPT - BOOKING CONFIRMED', 30, 145);
-  ctx.font = '16px Arial';
-  let y = 175;
-  function line(label, value) { ctx.fillText(label + ': ' + value, 30, y); y += 30; }
-  function title(t) { y += 10; ctx.font = 'bold 17px Arial'; ctx.fillText(t, 30, y); ctx.font = '16px Arial'; y += 30; }
-  line('Booking ID', b.id); line('Date', b.date);
-  title('GUEST CONTACT'); line('Name', b.name); line('Phone', b.phone); line('ID / Passport', b.idNo);
-  title('HOTEL CONTACT'); line('Hotel', 'FARAJA HOTEL'); line('Phone', '0792485344'); line('Email', 'info@farajahotel.com'); line('Location', 'Malindi Town');
-  title('BOOKING DETAILS'); line('Category', b.category); line('Room / Facility', b.room); line('Guests', b.guests);
-  title('DATES & TIMES'); line('Start', b.checkIn + ' - ' + (b.reqCheckInTime || '')); line('End', b.checkOut + ' - ' + (b.reqCheckOutTime || '')); line('Days / Nights', b.nights + '');
-  title('PAYMENT'); line('Price', 'KSh ' + b.price + ' x ' + b.nights);
-  ctx.font = 'bold 20px Arial'; line('TOTAL', 'KSh ' + b.total); ctx.font = '16px Arial'; line('Payment', b.pay + ' | Code: ' + b.code);
-  y += 20; ctx.fillStyle = '#FF0080'; ctx.textAlign = 'center'; ctx.font = 'bold 16px Arial';
-  ctx.fillText('Thank you for booking with FARAJA HOTEL', 300, y);
-  ctx.fillText('Welcome Again!', 300, y + 25);
-  ctx.font = '14px Arial'; ctx.fillStyle = '#666'; ctx.fillText('Copy retained in Admin Side', 300, y + 50);
-  let link = document.createElement('a');
-  link.download = 'FARAJA-HOTEL-Receipt-' + b.id + '.png';
-  link.href = canvas.toDataURL('image/png');
-  link.click();
-  alert('Receipt Image Downloaded To YOUR Phone - Guest Phone.\n\nNow open YOUR WhatsApp and send this image to whoever you want.\n\nIt did NOT go to Hotel WhatsApp.\nA copy is still kept in Admin Side - Admin > All Bookings > View Receipt.');
-}
-function printReceipt() {
-  if (!LAST_BOOKING) return alert('No receipt');
-  let w = window.open('', '_blank');
-  w.document.write('<html><body>' + makeReceipt(LAST_BOOKING) + '</body></html>');
-  w.document.close(); w.print();
-}
-function chatHotel() {
-  let msg = 'Hello FARAJA HOTEL Malindi, I would like to ask about Hotel Guest Rooms, Airbnb / BnB, Facilities, and Taxi to Malindi Airport - Prices and Availability';
-  window.open('https://wa.me/' + HOTEL_PHONE + '?text=' + encodeURIComponent(msg), '_blank');
-}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none';},3000);}
+function isAvailable(n){return AVAILABILITY[n]!==false;}
+function getBookingsForRoom(n){return BOOKINGS.filter(function(b){return b.room===n && b.status!=='Cancelled';});}
+function isNegativeReview(stars,text){if(stars<=3) return true;let lower=text.toLowerCase();for(let i=0;i<NEGATIVE_WORDS.length;i++){if(lower.includes(NEGATIVE_WORDS[i])) return true;}return false;}
+function setStars(n){SELECTED_STARS=n;for(let i=1;i<=5;i++){document.getElementById('star'+i).classList.toggle('selected',i<=n);}let labels={1:"1 Star - Poor",2:"2 Stars - Not Good",3:"3 Stars - Average",4:"4 Stars - Very Good",5:"5 Stars - Excellent"};document.getElementById('starText').textContent=labels[n];}
+function submitReview(){let name=document.getElementById('revName').value.trim();let cat=document.getElementById('revCategory').value;let text=document.getElementById('revText').value.trim();if(!name||!text) return alert('Please fill in Name + Review');if(SELECTED_STARS===0) return alert('Please click stars to rate');let isNeg=isNegativeReview(SELECTED_STARS,text);let review={name:name,category:cat,stars:SELECTED_STARS,text:text,date:new Date().toLocaleDateString(),status:isNeg?'blocked':'approved',reason:isNeg?'Private - Admin only':'Shown to guests'};REVIEWS.unshift(review);localStorage.setItem('faraja_reviews',JSON.stringify(REVIEWS));renderPublicReviews();document.getElementById('revName').value='';document.getElementById('revText').value='';setStars(0);document.getElementById('starText').textContent='Click stars to rate - 5 = Excellent, 1 = Poor';if(isNeg) alert('Thank you for your feedback. Your review has been sent privately to the hotel management.');else toast('Thank you! Your review is now visible to guests.');}
+function renderPublicReviews(){let div=document.getElementById('publicReviews');let approved=REVIEWS.filter(function(r){return r.status==='approved';});if(approved.length===0){div.innerHTML='<p style="text-align:center;color:#666;">No reviews yet. Be the first to review!</p>';return;}let totalStars=0;approved.forEach(function(r){totalStars+=r.stars;});let avg=(totalStars/approved.length).toFixed(1);document.getElementById('publicRatingText').textContent='⭐ '+avg+' Average - Based on '+approved.length+' Guest Reviews';document.getElementById('heroRating').textContent='⭐ '+avg+' - Loved By Guests - See Reviews Below';div.innerHTML='';approved.slice(0,6).forEach(function(r){let d=document.createElement('div');d.className='review-card';let stars='★'.repeat(r.stars)+'☆'.repeat(5-r.stars);d.innerHTML='<b>'+r.name+'</b> <span style="color:#FFD600;">'+stars+'</span> <span style="font-size:12px;color:#666;">'+r.category+' | '+r.date+'</span><br>'+r.text;div.appendChild(d);});}
+function renderAdminReviews(){let div=document.getElementById('adminReviewsSection');let approved=REVIEWS.filter(function(r){return r.status==='approved';});let blocked=REVIEWS.filter(function(r){return r.status==='blocked';});div.innerHTML='<h4>⭐ All Reviews - Admin Only - Confidential - Total: '+REVIEWS.length+'</h4>';div.innerHTML+='<p style="font-size:12px;color:#666;">Admin Only - Guests see '+approved.length+' reviews. '+blocked.length+' reviews are kept private for Admin review.</p>';div.innerHTML+='<h4 style="margin-top:12px;color:#00A651;">✅ Reviews Shown To Guests ('+approved.length+')</h4>';approved.forEach(function(r){let realIdx=REVIEWS.indexOf(r);let d=document.createElement('div');d.style.cssText='background:#E6FFFA;padding:10px;border-radius:10px;margin-bottom:8px;';d.innerHTML='<b>'+r.name+' - '+r.stars+' Stars - '+r.category+' - '+r.date+'</b><br>'+r.text+'<br><button onclick="adminBlockReview('+realIdx+')" style="background:#FF0000;color:white;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Block This Review</button> <button onclick="adminDeleteReview('+realIdx+')" style="background:#0F1B3D;color:white;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Delete</button>';div.appendChild(d);});div.innerHTML+='<h4 style="margin-top:15px;color:#FF0000;">🚫 Private Reviews - Admin Only ('+blocked.length+')</h4>';blocked.forEach(function(r){let realIdx=REVIEWS.indexOf(r);let d=document.createElement('div');d.style.cssText='background:#FFE4E4;padding:10px;border-radius:10px;margin-bottom:8px;border:2px solid #FF0000;';d.innerHTML='<b>🚫 PRIVATE - '+r.name+' - '+r.stars+' Stars - '+r.category+' - '+r.date+'</b><br>'+r.text+'<br><span style="font-size:12px;color:#FF0000;">Reason: '+r.reason+'</span><br><button onclick="adminApproveReview('+realIdx+')" style="background:#00E676;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Approve - Show To Guests</button> <button onclick="adminDeleteReview('+realIdx+')" style="background:#0F1B3D;color:white;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Delete</button>';div.appendChild(d);});}
+function adminBlockReview(idx){REVIEWS[idx].status='blocked';REVIEWS[idx].reason='Blocked by Admin - Private';localStorage.setItem('faraja_reviews',JSON.stringify(REVIEWS));renderPublicReviews();renderAdminReviews();toast('Review blocked - Guests will no longer see it');}
+function adminApproveReview(idx){REVIEWS[idx].status='approved';REVIEWS[idx].reason='Approved by Admin';localStorage.setItem('faraja_reviews',JSON.stringify(REVIEWS));renderPublicReviews();renderAdminReviews();toast('Review approved - Now visible to guests');}
+function adminDeleteReview(idx){if(!confirm('Delete this review?')) return;REVIEWS.splice(idx,1);localStorage.setItem('faraja_reviews',JSON.stringify(REVIEWS));renderPublicReviews();renderAdminReviews();toast('Review deleted');}
+function saveAdminSecurity(){let idNo=document.getElementById('adminIDNo').value.trim();let newPass=document.getElementById('newAdminPass').value.trim();if(!idNo) return alert('Please enter your Admin ID No - It is needed for Forgot Password');ADMIN_ID_NO=idNo;localStorage.setItem('faraja_admin_id',idNo);if(newPass){ADMIN_PASSWORD=newPass;localStorage.setItem('faraja_admin_pass',newPass);}document.getElementById('adminSecurityInfo').textContent='Saved! Admin ID No: '+idNo+' - Password updated. Guests cannot see this.';document.getElementById('newAdminPass').value='';toast('Admin Security Saved - ID No + Password Updated');}
+function showForgotPassword(){let box=document.getElementById('forgotBox');box.style.display=box.style.display==='none'?'block':'none';}
+function resetPasswordWithID(){let enteredID=document.getElementById('forgotID').value.trim();let newPass=document.getElementById('forgotNewPass').value.trim();if(!enteredID||!newPass) return alert('Please enter Admin ID No + New Password');let savedID=localStorage.getItem('faraja_admin_id')||"";if(!savedID) return alert('No Admin ID No saved yet. Please ask Admin to set ID No first in Admin > Security, or use default password 1234.');if(enteredID!==savedID) return alert('Wrong Admin ID No. Only the real Admin knows this ID No. Try again.');ADMIN_PASSWORD=newPass;localStorage.setItem('faraja_admin_pass',newPass);document.getElementById('forgotBox').style.display='none';document.getElementById('adminPass').value=newPass;alert('Password Reset Successful! Your new password is now saved. You can now click Unlock Admin.');toast('Password Reset With ID No - Success');}
+function updateSocialLinks(){let t=document.getElementById('socialTikTok');if(t) t.href=SOCIAL_LINKS.tiktok||"https://tiktok.com";let f=document.getElementById('socialFB');if(f) f.href=SOCIAL_LINKS.facebook||"https://facebook.com";let ig=document.getElementById('socialIG');if(ig) ig.href=SOCIAL_LINKS.instagram||"https://instagram.com";}
+function handleEventMedia(input){let file=input.files[0];if(!file) return;let reader=new FileReader();reader.onload=function(e){TEMP_EVENT_MEDIA=e.target.result;TEMP_EVENT_TYPE=file.type.indexOf('video')!==-1?'video':'image';document.getElementById('eventMediaPreview').innerHTML=TEMP_EVENT_TYPE==='video'?'<video src="'+TEMP_EVENT_MEDIA+'" controls style="width:100%;border-radius:10px;"></video>':'<img src="'+TEMP_EVENT_MEDIA+'" style="width:100%;border-radius:10px;">';};reader.readAsDataURL(file);}
+function renderPublicEvents(){let div=document.getElementById('publicEvents');if(!div) return;updateSocialLinks();if(EVENTS.length===0){div.innerHTML='<p style="text-align:center;color:#666;">No special events now. Follow us on TikTok, Facebook, Instagram for new events!</p>';return;}div.innerHTML='';EVENTS.forEach(function(ev){let d=document.createElement('div');d.style.cssText='background:#FFFBEB;padding:12px;border-radius:12px;margin-bottom:12px;border:2px solid #FF0080;';let mediaHtml='';if(ev.media){if(ev.mediaType==='video') mediaHtml='<video src="'+ev.media+'" controls style="width:100%;height:220px;object-fit:cover;border-radius:10px;"></video>';else mediaHtml='<img src="'+ev.media+'" style="width:100%;height:220px;object-fit:cover;border-radius:10px;">';}d.innerHTML=mediaHtml+'<h4 style="margin-top:8px;">'+ev.title+'</h4><p style="font-size:13px;color:#666;">📅 Date: '+ev.date+' | 💰 '+ev.price+'</p><p style="font-size:13px;">'+ev.desc+'</p>'+'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">'+'<button onclick="shareEventWA(\''+ev.title.replace(/'/g,'')+'\')" style="background:#25D366;border:none;padding:8px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">💬 Share WhatsApp</button>'+'<button onclick="window.open(\''+SOCIAL_LINKS.facebook+'\',\'_blank\')" style="background:#1877F2;color:white;border:none;padding:8px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">📘 Share Facebook</button>'+'<button onclick="window.open(\''+SOCIAL_LINKS.instagram+'\',\'_blank\')" style="background:#FF0080;color:white;border:none;padding:8px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">📸 Share Instagram</button>'+'<button onclick="window.open(\''+SOCIAL_LINKS.tiktok+'\',\'_blank\')" style="background:black;color:white;border:none;padding:8px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">🎵 Share TikTok</button>'+'<button onclick="bookEvent(\''+ev.title.replace(/'/g,'')+'\')" style="background:#0F1B3D;color:#FFFF00;border:none;padding:8px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">Book This Event</button>'+'</div>';div.appendChild(d);});}
+function shareEventWA(title){let ev=EVENTS.find(function(e){return e.title===title;});if(!ev) return;let msg='🎉 Special Event - FARAJA HOTEL Malindi\n\n'+ev.title+'\nDate: '+ev.date+'\nPrice: '+ev.price+'\n\n'+ev.desc+'\n\nFollow us:\nTikTok: '+SOCIAL_LINKS.tiktok+'\nFacebook: '+SOCIAL_LINKS.facebook+'\nInstagram: '+SOCIAL_LINKS.instagram+'\nWhatsApp: 0792485344\n\nBook now at FARAJA HOTEL!';window.open('https://wa.me/'+HOTEL_PHONE+'?text='+encodeURIComponent(msg),'_blank');}
+function bookEvent(title){setCategory('Facility');document.getElementById('bookingBox').scrollIntoView({behavior:'smooth'});document.getElementById('specialReq').value='I want to book for Event: '+title;toast('Booking for Event: '+title+' - Fill Booking Form below');}
+function renderAdminEvents(){let div=document.getElementById('adminEventsSection');div.innerHTML='<h4>🔗 Hotel Social Links - Link Hotel To TikTok, Facebook, Instagram, WhatsApp</h4><p style="font-size:12px;color:#666;">Paste your real hotel links here. Guests will click them to follow and share events.</p>';div.innerHTML+='<div class="row"><div><label>TikTok Link</label><input id="linkTikTok" value="'+(SOCIAL_LINKS.tiktok||'')+'" placeholder="e.g. https://tiktok.com/@farajahotel"></div><div><label>Facebook Link</label><input id="linkFB" value="'+(SOCIAL_LINKS.facebook||'')+'" placeholder="e.g. https://facebook.com/farajahotel"></div></div>';div.innerHTML+='<div class="row"><div><label>Instagram Link</label><input id="linkIG" value="'+(SOCIAL_LINKS.instagram||'')+'" placeholder="e.g. https://instagram.com/farajahotel"></div><div><label>WhatsApp Number</label><input id="linkWA" value="'+(SOCIAL_LINKS.whatsapp||'254792485344')+'" placeholder="e.g. 254792485344"></div></div>';div.innerHTML+='<button onclick="saveSocialLinks()" style="background:#00E676;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;cursor:pointer;">Save Social Links</button>';div.innerHTML+='<h4 style="margin-top:15px;">🎉 Advertise New Special Event - With Photo / Video</h4><p style="font-size:12px;color:#666;">Upload a photo or video for your event. It will show on website and can be shared to TikTok, Facebook, Instagram, WhatsApp.</p>';div.innerHTML+='<div class="row"><div><label>Event Title *</label><input id="evTitle" placeholder="e.g. Christmas Party"></div><div><label>Event Date *</label><input type="date" id="evDate"></div></div>';div.innerHTML+='<div class="row"><div><label>Event Price</label><input id="evPrice" placeholder="e.g. Entry KSh 1,000 or Free Entry"></div><div><label>Event Description *</label><input id="evDesc" placeholder="e.g. Live DJ, Nyama Choma, Dance"></div></div>';div.innerHTML+='<div><label>Upload Event Photo OR Video *</label><input type="file" accept="image/*,video/*" onchange="handleEventMedia(this)"><div id="eventMediaPreview" style="margin-top:8px;"></div><p style="font-size:12px;color:#666;">Or paste Image / Video Link below if you already have it online:</p><input id="evMediaLink" placeholder="e.g. https://.../party.jpg"></div>';div.innerHTML+='<button onclick="addEvent()" style="background:#FF0080;color:white;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;cursor:pointer;margin-top:8px;">Publish Event - Show To Guests + Share To Social</button>';div.innerHTML+='<h4 style="margin-top:15px;">📋 All Events - '+EVENTS.length+'</h4><div id="adminEventsList"></div>';let list=document.getElementById('adminEventsList');EVENTS.forEach(function(ev,idx){let d=document.createElement('div');d.style.cssText='background:#FFFBEB;padding:10px;border-radius:10px;margin-bottom:8px;';let media=ev.mediaType==='video'?'<video src="'+ev.media+'" controls style="width:100%;height:120px;object-fit:cover;border-radius:8px;"></video>':'<img src="'+ev.media+'" style="width:100%;height:120px;object-fit:cover;border-radius:8px;">';d.innerHTML=media+'<b>'+ev.title+' - '+ev.date+' - '+ev.price+'</b><br>'+ev.desc+'<br><button onclick="deleteEvent('+idx+')" style="background:#FF0000;color:white;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Delete Event</button> <button onclick="shareEventWA(\''+ev.title.replace(/'/g,'')+'\')" style="background:#25D366;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Share To WhatsApp</button>';list.appendChild(d);});}
+function saveSocialLinks(){SOCIAL_LINKS={tiktok:document.getElementById('linkTikTok').value.trim()||"https://tiktok.com",facebook:document.getElementById('linkFB').value.trim()||"https://facebook.com",instagram:document.getElementById('linkIG').value.trim()||"https://instagram.com",whatsapp:document.getElementById('linkWA').value.trim()||"254792485344"};localStorage.setItem('faraja_social',JSON.stringify(SOCIAL_LINKS));updateSocialLinks();toast('Social Links Saved! Guests can now follow hotel on TikTok, Facebook, Instagram.');}
+function addEvent(){let title=document.getElementById('evTitle').value.trim();let date=document.getElementById('evDate').value;let price=document.getElementById('evPrice').value.trim()||'Free Entry';let desc=document.getElementById('evDesc').value.trim();let link=document.getElementById('evMediaLink').value.trim();let media=TEMP_EVENT_MEDIA||link;let type=TEMP_EVENT_MEDIA?TEMP_EVENT_TYPE:'image';if(!title||!date||!desc) return alert('Please fill in Event Title + Date + Description');if(!media) return alert('Please upload Event Photo / Video or paste a link');EVENTS.unshift({title:title,date:date,price:price,desc:desc,media:media,mediaType:type});localStorage.setItem('faraja_events',JSON.stringify(EVENTS));TEMP_EVENT_MEDIA='';TEMP_EVENT_TYPE='image';renderPublicEvents();renderAdminEvents();toast('Event Published! Guests can now see it and share to TikTok, Facebook, Instagram, WhatsApp.');}
+function deleteEvent(idx){if(!confirm('Delete this event? It will disappear from Guest side immediately.')) return;EVENTS.splice(idx,1);localStorage.setItem('faraja_events',JSON.stringify(EVENTS));renderPublicEvents();renderAdminEvents();let publicDiv=document.getElementById('publicEvents');if(publicDiv && EVENTS.length===0){publicDiv.innerHTML='<p style="text-align:center;color:#666;">No special events now. Follow us on TikTok, Facebook, Instagram for new events!</p>';}toast('Event deleted - It has disappeared from Guest side');}
+function renderAdminRevenue(){let div=document.getElementById('adminRevenueSection');let paid=BOOKINGS.filter(function(b){return b.status!=='Cancelled';});let totalAll=0;paid.forEach(function(b){totalAll+=Number(b.total||0);});let now=new Date();let thisMonthKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');let thisMonthTotal=0;let thisMonthCount=0;paid.forEach(function(b){let d=new Date(b.checkIn);let key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');if(key===thisMonthKey){thisMonthTotal+=Number(b.total||0);thisMonthCount++;}});let byMonth={};paid.forEach(function(b){let d=new Date(b.checkIn);if(isNaN(d)) return;let key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');let label=d.toLocaleString('en',{month:'long',year:'numeric'});if(!byMonth[key]) byMonth[key]={label:label,total:0,count:0};byMonth[key].total+=Number(b.total||0);byMonth[key].count++;});let monthKeys=Object.keys(byMonth).sort().reverse();let byCat={};paid.forEach(function(b){let c=b.category||'Unknown';if(!byCat[c]) byCat[c]={total:0,count:0};byCat[c].total+=Number(b.total||0);byCat[c].count++;});let byPay={};paid.forEach(function(b){let p=b.pay||'Unknown';if(p.includes('Paybill')) p='Paybill - 247247 - Acc 555555';if(p.includes('Till')) p='Till - 454544';if(p.includes('M-Pesa')) p='M-Pesa - 0792485344';if(p.includes('Cash')) p='Cash - Pay on Arrival';if(!byPay[p]) byPay[p]={total:0,count:0};byPay[p].total+=Number(b.total||0);byPay[p].count++;});let html='<h4>💰 Total Monthly Revenue Collection - Admin Only</h4>';html+='<p style="font-size:12px;color:#666;">Cancelled bookings are NOT counted as revenue. Only Confirmed bookings count.</p>';html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;">';html+='<div style="background:#0F1B3D;color:#FFFF00;padding:15px;border-radius:12px;text-align:center;"><div style="font-size:12px;">TOTAL REVENUE - ALL TIME</div><div style="font-size:26px;font-weight:900;">KSh '+totalAll.toLocaleString()+'</div><div style="font-size:12px;">'+paid.length+' Confirmed Bookings</div></div>';html+='<div style="background:#00E676;padding:15px;border-radius:12px;text-align:center;"><div style="font-size:12px;">THIS MONTH - '+now.toLocaleString('en',{month:'long',year:'numeric'})+'</div><div style="font-size:26px;font-weight:900;">KSh '+thisMonthTotal.toLocaleString()+'</div><div style="font-size:12px;">'+thisMonthCount+' Bookings This Month</div></div>';html+='</div>';html+='<h4>📅 Revenue Per Month</h4>';if(monthKeys.length===0) html+='<p style="color:#666;">No revenue yet.</p>';else{monthKeys.forEach(function(k){let m=byMonth[k];html+='<div style="display:flex;justify-content:space-between;padding:10px;border:2px solid #eee;border-radius:10px;margin-bottom:8px;"><b>'+m.label+'</b><span>'+m.count+' bookings - <b>KSh '+m.total.toLocaleString()+'</b></span></div>';});}html+='<h4 style="margin-top:12px;">🏨 Revenue Per Category</h4>';for(let c in byCat){html+='<div style="display:flex;justify-content:space-between;padding:10px;border:2px solid #FFE4F1;border-radius:10px;margin-bottom:8px;"><b>'+c+'</b><span>'+byCat[c].count+' bookings - <b>KSh '+byCat[c].total.toLocaleString()+'</b></span></div>';}html+='<h4 style="margin-top:12px;">💳 Revenue Per Payment Method</h4>';for(let p in byPay){html+='<div style="display:flex;justify-content:space-between;padding:10px;border:2px solid #E6FFFA;border-radius:10px;margin-bottom:8px;"><b>'+p+'</b><span>'+byPay[p].count+' bookings - <b>KSh '+byPay[p].total.toLocaleString()+'</b></span></div>';}html+='<div style="margin-top:12px;background:#FFFBEB;padding:12px;border-radius:10px;"><label style="font-size:12px;font-weight:bold;">Filter - Choose Month To See Revenue For That Month</label><input type="month" id="revenueMonthFilter" onchange="filterRevenueByMonth()"><div id="revenueMonthResult" style="margin-top:8px;font-weight:bold;"></div></div>';div.innerHTML=html;}
+function filterRevenueByMonth(){let val=document.getElementById('revenueMonthFilter').value;let out=document.getElementById('revenueMonthResult');if(!val){out.textContent='';return;}let paid=BOOKINGS.filter(function(b){return b.status!=='Cancelled';});let total=0;let count=0;paid.forEach(function(b){let d=new Date(b.checkIn);let key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');if(key===val){total+=Number(b.total||0);count++;}});let d2=new Date(val+'-01');let label=d2.toLocaleString('en',{month:'long',year:'numeric'});out.innerHTML='Revenue for '+label+': <b>KSh '+total.toLocaleString()+'</b> - '+count+' bookings';}
+function setCategory(cat){CURRENT_CATEGORY=cat;let label=cat==='Hotel'?'Hotel Guest Room':cat==='BnB'?'Airbnb / BnB':'Other Hotel Facility';document.getElementById('bookCategoryDisplay').value=cat;document.getElementById('bookingCategoryLabel').textContent=label+' - You Can Change Here';document.getElementById('bookingTitle').textContent=label+' - Booking Form';document.getElementById('hotelSection').style.display=cat==='Hotel'?'block':'none';document.getElementById('bnbSection').style.display=cat==='BnB'?'block':'none';document.getElementById('facilitySection').style.display=cat==='Facility'?'block':'none';let isFac=cat==='Facility';document.getElementById('roomBookingDates').style.display=isFac?'none':'block';document.getElementById('facilityBookingDates').style.display=isFac?'block':'none';fillRoomSelects();if(cat==='Hotel') document.getElementById('hotelSection').scrollIntoView({behavior:'smooth'});if(cat==='BnB') document.getElementById('bnbSection').scrollIntoView({behavior:'smooth'});if(cat==='Facility') document.getElementById('facilitySection').scrollIntoView({behavior:'smooth'});toast('You are now viewing ONLY '+label);}
+function changeCategoryFromBooking(val){if(!val) return;setCategory(val);document.getElementById('bookCategoryDisplay').value=val;}
+function getCurrentCategoryLabel(){if(CURRENT_CATEGORY==='Hotel') return 'Hotel Guest Room';if(CURRENT_CATEGORY==='BnB') return 'Airbnb / BnB';if(CURRENT_CATEGORY==='Facility') return 'Other Hotel Facility';return '';}
+function renderRoomCards(){let hotelGrid=document.getElementById('hotelRoomsGrid');let bnbGrid=document.getElementById('bnbRoomsGrid');let facGrid=document.getElementById('facilityGrid');hotelGrid.innerHTML='';bnbGrid.innerHTML='';facGrid.innerHTML='';ROOMS_DATA["Hotel Guest Room"].forEach(function(r){let avail=isAvailable(r.name);let div=document.createElement('div');div.className='card'+(avail?'':' unavailable');div.innerHTML='<img src="'+r.img+'"><div class="card-body"><span class="cat-tag tag-hotel">HOTEL GUEST ROOM ONLY</span><h3>'+r.name+'</h3><p>'+r.desc+'</p><p class="price">KSh '+r.price+' / night</p>'+(avail?'<span class="avail-yes">✅ Available</span>':'<span class="avail-no">❌ Fully Booked</span>')+'<button class="btn '+(avail?'btn-orange':'btn-disabled')+'" '+(avail?'onclick="selectRoom(\'Hotel\',\''+r.name+'\')"':'disabled')+'>'+(avail?'Book '+r.name+' - Hotel Only':'Fully Booked - Cannot Book')+'</button></div>';hotelGrid.appendChild(div);});ROOMS_DATA["Airbnb / BnB"].forEach(function(r){let avail=isAvailable(r.name);let div=document.createElement('div');div.className='card'+(avail?'':' unavailable');div.innerHTML='<img src="'+r.img+'"><div class="card-body"><span class="cat-tag tag-bnb">AIRBNB / BnB ONLY</span><h3>'+r.name+'</h3><p>'+r.desc+'</p><p class="price">KSh '+r.price+' / night</p>'+(avail?'<span class="avail-yes">✅ Available</span>':'<span class="avail-no">❌ Fully Booked</span>')+'<button class="btn '+(avail?'btn-green':'btn-disabled')+'" '+(avail?'onclick="selectRoom(\'BnB\',\''+r.name+'\')"':'disabled')+'>'+(avail?'Book '+r.name+' - Airbnb Only':'Fully Booked - Cannot Book')+'</button></div>';bnbGrid.appendChild(div);});ROOMS_DATA["Other Hotel Facility"].forEach(function(r){let avail=isAvailable(r.name);let div=document.createElement('div');div.className='card'+(avail?'':' unavailable');div.innerHTML='<img src="'+r.img+'"><div class="card-body"><span class="cat-tag tag-fac">OTHER HOTEL FACILITY ONLY</span><h3>'+r.name+'</h3><p>'+r.desc+'</p><p class="price">KSh '+r.price+' / day</p><p style="font-size:12px;color:#666;">Price is PER DAY - Includes Tables + Chairs + WiFi</p>'+(avail?'<span class="avail-yes">✅ Available</span>':'<span class="avail-no">❌ Fully Booked</span>')+'<button class="btn '+(avail?'btn-purple':'btn-disabled')+'" '+(avail?'onclick="selectRoom(\'Facility\',\''+r.name+'\')"':'disabled')+'>'+(avail?'Book '+r.name+' - Facility Only':'Fully Booked - Cannot Book')+'</button></div>';facGrid.appendChild(div);});renderSwahiliMenu();renderAfricanMenu();renderBeverageMenu();renderPublicReviews();}
+function renderSwahiliMenu(){let div=document.getElementById('swahiliMenu');div.innerHTML='';SWAHILI_DISHES.forEach(function(d){let row=document.createElement('div');row.className='dish-row';row.innerHTML='<div><b>'+d.name+' - KSh '+d.price+'</b><br><span style="font-size:12px;color:#666;">'+d.desc+'</span></div><button onclick="orderDish(\''+d.name+'\', '+d.price+')" style="background:#FF0080;color:white;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;cursor:pointer;">Order</button>';div.appendChild(row);});}
+function renderAfricanMenu(){let div=document.getElementById('africanMenu');div.innerHTML='';AFRICAN_DISHES.forEach(function(d){let row=document.createElement('div');row.className='dish-row';row.innerHTML='<div><b>'+d.name+' - KSh '+d.price+'</b><br><span style="font-size:12px;color:#666;">'+d.desc+'</span></div><button onclick="orderDish(\''+d.name+'\', '+d.price+')" style="background:#0F1B3D;color:#FFFF00;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;cursor:pointer;">Order</button>';div.appendChild(row);});}
+function filterBeverage(cat){CURRENT_BEVERAGE_FILTER=cat;renderBeverageMenu();}
+function renderBeverageMenu(){let div=document.getElementById('beverageMenu');div.innerHTML='';let list=BEVERAGES.filter(function(b){return CURRENT_BEVERAGE_FILTER==='All'||b.cat===CURRENT_BEVERAGE_FILTER;});list.forEach(function(d){let row=document.createElement('div');row.className='dish-row';row.innerHTML='<div><b>'+d.name+' - KSh '+d.price+'</b><br><span style="font-size:12px;color:#666;">'+d.desc+' | Category: '+d.cat+'</span></div><button onclick="orderBeverage(\''+d.name+'\', '+d.price+')" style="background:#00E676;color:black;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;cursor:pointer;">Order</button>';div.appendChild(row);});}
+function orderDish(name,price){let msg='Hello FARAJA HOTEL, I would like to order: '+name+' - KSh '+price+'. Please deliver to my room. My name is: ';window.open('https://wa.me/'+HOTEL_PHONE+'?text='+encodeURIComponent(msg),'_blank');toast('Ordering: '+name);}
+function orderBeverage(name,price){let msg='Hello FARAJA HOTEL, I am inside my room and I would like to order Beverage: '+name+' - KSh '+price+'. Please deliver to my room. My room number is:  - My name is: ';window.open('https://wa.me/'+HOTEL_PHONE+'?text='+encodeURIComponent(msg),'_blank');toast('Ordering Beverage: '+name);}
+function openTaxiBooking(route){document.getElementById('taxiModal').classList.add('show');if(route==='Hotel To Malindi Airport') document.getElementById('taxiRoute').value='Hotel To Malindi Airport - KSh 1,000';if(route==='Malindi Airport To Hotel') document.getElementById('taxiRoute').value='Malindi Airport To Hotel - KSh 1,000';}
+function closeTaxi(){document.getElementById('taxiModal').classList.remove('show');}
+function confirmTaxiBooking(){let name=document.getElementById('taxiName').value.trim();let phone=document.getElementById('taxiPhone').value.trim();let route=document.getElementById('taxiRoute').value;let passengers=document.getElementById('taxiPassengers').value;let date=document.getElementById('taxiDate').value;let time=document.getElementById('taxiTime').value;let flight=document.getElementById('taxiFlight').value.trim();let room=document.getElementById('taxiRoom').value.trim();let note=document.getElementById('taxiNote').value.trim();if(!name||!phone||!date) return alert('Please fill in Name + Phone + Taxi Date');let price='KSh 1,000';if(route.includes('Round Trip')) price='KSh 2,000';if(route.includes('Price On Request')) price='Price On Request - Hotel Will Confirm';let msg='Hello FARAJA HOTEL, I would like to book a TAXI to Malindi Airport - ON REQUEST\n\nName: '+name+'\nPhone: '+phone+'\nRoute: '+route+'\nPrice: '+price+'\nPassengers: '+passengers+'\nDate: '+date+'\nTime: '+time+'\nFlight Number: '+(flight||'-')+'\nRoom Number: '+(room||'-')+'\nSpecial Request: '+(note||'-')+'\n\nPlease confirm my taxi. Thank you!';window.open('https://wa.me/'+HOTEL_PHONE+'?text='+encodeURIComponent(msg),'_blank');closeTaxi();toast('Taxi Request Sent! Hotel will confirm on WhatsApp.');}
+function openServiceBooking(service){CURRENT_SERVICE=service;document.getElementById('serviceTitle').textContent='Book '+service+' - Select Date & Time';document.getElementById('spaOptions').style.display=service==='Spa'?'block':'none';document.getElementById('gymOptions').style.display=service==='Gym'?'block':'none';let times=document.getElementById('serviceTime');times.innerHTML='';if(service==='Gym'){['Morning - 5:00 AM - 10:00 AM','Midday - 10:00 AM - 1:00 PM','Afternoon - 1:00 PM - 4:00 PM','Evening - 4:00 PM - 7:00 PM','Night - 7:00 PM - 10:00 PM'].forEach(function(t){let o=document.createElement('option');o.text=t;times.appendChild(o);});}else{['Morning - 8:00 AM - 11:00 AM','Midday - 11:00 AM - 2:00 PM','Afternoon - 2:00 PM - 5:00 PM','Evening - 5:00 PM - 8:00 PM'].forEach(function(t){let o=document.createElement('option');o.text=t;times.appendChild(o);});}document.getElementById('serviceModal').classList.add('show');}
+function closeService(){document.getElementById('serviceModal').classList.remove('show');}
+function confirmServiceBooking(){let name=document.getElementById('serviceName').value.trim();let phone=document.getElementById('servicePhone').value.trim();let date=document.getElementById('serviceDate').value;let time=document.getElementById('serviceTime').value;if(!name||!phone||!date) return alert('Please fill in Name + Phone + Date');let detail=CURRENT_SERVICE==='Spa'?document.getElementById('spaType').value:document.getElementById('gymType').value;let msg='Hello FARAJA HOTEL, I would like to book '+CURRENT_SERVICE+'\nName: '+name+'\nPhone: '+phone+'\nDate: '+date+'\nTime: '+time+'\nService: '+detail+'\nI am staying at the hotel.';window.open('https://wa.me/'+HOTEL_PHONE+'?text='+encodeURIComponent(msg),'_blank');closeService();toast(CURRENT_SERVICE+' Booked for '+date+' - '+time);}
+function unlockAdmin(){ADMIN_PASSWORD=localStorage.getItem('faraja_admin_pass')||"1234";let pass=document.getElementById('adminPass').value.trim();if(pass!==ADMIN_PASSWORD){alert('Wrong Admin Password. If you forgot, click Forgot Password below and use your Admin ID No.');return;}TEMP_AVAILABILITY=JSON.parse(JSON.stringify(AVAILABILITY));document.getElementById('adminContent').style.display='block';showAdminTab('avail');renderAdminAvail();renderAdminRooms();renderAdminBookings();renderAdminReviews();renderAdminRevenue();renderAdminEvents();setTimeout(function(){let idField=document.getElementById('adminIDNo');if(idField) idField.value=localStorage.getItem('faraja_admin_id')||"";let info=document.getElementById('adminSecurityInfo');if(info) info.textContent=localStorage.getItem('faraja_admin_id')?'Admin ID No is saved: '+localStorage.getItem('faraja_admin_id')+' - Keep it secret.':'No Admin ID No saved yet. Please set your ID No now so you can reset password later.';},100);toast('Admin Unlocked - Welcome!');}
+function showAdminTab(tab){['Avail','Rooms','Bookings','Reviews','Revenue','Events'].forEach(function(t){let btn=document.getElementById('tab'+t);if(btn) btn.classList.remove('active');});document.getElementById('adminAvailSection').style.display='none';document.getElementById('adminRoomsSection').style.display='none';document.getElementById('adminBookingsSection').style.display='none';document.getElementById('adminReviewsSection').style.display='none';document.getElementById('adminRevenueSection').style.display='none';document.getElementById('adminEventsSection').style.display='none';if(tab==='avail'){document.getElementById('tabAvail').classList.add('active');document.getElementById('adminAvailSection').style.display='block';}if(tab==='rooms'){document.getElementById('tabRooms').classList.add('active');document.getElementById('adminRoomsSection').style.display='block';renderAdminRooms();}if(tab==='bookings'){document.getElementById('tabBookings').classList.add('active');document.getElementById('adminBookingsSection').style.display='block';renderAdminBookings();}if(tab==='reviews'){document.getElementById('tabReviews').classList.add('active');document.getElementById('adminReviewsSection').style.display='block';renderAdminReviews();}if(tab==='revenue'){document.getElementById('tabRevenue').classList.add('active');document.getElementById('adminRevenueSection').style.display='block';renderAdminRevenue();}if(tab==='events'){document.getElementById('tabEvents').classList.add('active');document.getElementById('adminEventsSection').style.display='block';renderAdminEvents();}}
+function renderAdminAvail(){let div=document.getElementById('adminAvailSection');div.innerHTML='<h4>🏨 Hotel Guest Rooms - Availability</h4>';ROOMS_DATA["Hotel Guest Room"].forEach(function(r){let avail=TEMP_AVAILABILITY[r.name]!==false;let row=document.createElement('div');row.className='toggle-row';row.innerHTML='<div><b>'+r.name+' - KSh '+r.price+'</b><br><span style="font-size:12px;color:#666;" id="label-'+r.name.replace(/ /g,'_')+'">'+(avail?'Available':'Fully Booked')+'</span></div><div class="switch '+(avail?'on':'')+'" onclick="toggleTempAvail(this, \''+r.name+'\')"></div>';div.appendChild(row);});let h2=document.createElement('h4');h2.textContent='🏠 Airbnb / BnB - Availability';h2.style.marginTop='15px';div.appendChild(h2);ROOMS_DATA["Airbnb / BnB"].forEach(function(r){let avail=TEMP_AVAILABILITY[r.name]!==false;let row=document.createElement('div');row.className='toggle-row';row.innerHTML='<div><b>'+r.name+' - KSh '+r.price+'</b><br><span style="font-size:12px;color:#666;" id="label-'+r.name.replace(/ /g,'_')+'">'+(avail?'Available':'Fully Booked')+'</span></div><div class="switch '+(avail?'on':'')+'" onclick="toggleTempAvail(this, \''+r.name+'\')"></div>';div.appendChild(row);});let h3=document.createElement('h4');h3.textContent='🎉 Other Hotel Facilities - Availability';h3.style.marginTop='15px';div.appendChild(h3);ROOMS_DATA["Other Hotel Facility"].forEach(function(r){let avail=TEMP_AVAILABILITY[r.name]!==false;let row=document.createElement('div');row.className='toggle-row';row.innerHTML='<div><b>'+r.name+' - KSh '+r.price+' / Day</b><br><span style="font-size:12px;color:#666;" id="label-'+r.name.replace(/ /g,'_')+'">'+(avail?'Available':'Fully Booked')+'</span></div><div class="switch '+(avail?'on':'')+'" onclick="toggleTempAvail(this, \''+r.name+'\')"></div>';div.appendChild(row);});}
+function toggleTempAvail(el,roomName){el.classList.toggle('on');let isOn=el.classList.contains('on');TEMP_AVAILABILITY[roomName]=isOn;let label=document.getElementById('label-'+roomName.replace(/ /g,'_'));if(label) label.textContent=isOn?'Available':'Fully Booked';}
+function renderAdminRooms(){let div=document.getElementById('adminRoomsSection');div.innerHTML='<h4>🏨 Hotel Guest Rooms - Status</h4>';ROOMS_DATA["Hotel Guest Room"].forEach(function(r){let avail=isAvailable(r.name);let count=getBookingsForRoom(r.name).length;let row=document.createElement('div');row.className='toggle-row';row.innerHTML='<div><b>'+r.name+' - Room '+ROOM_NUMBERS[r.name]+'</b><br><span style="font-size:12px;">'+(avail?'✅ Available':'❌ Fully Booked - Blocked')+' | Active Bookings: '+count+'</span></div><span style="background:'+(avail?'#00E676':'#FF0000')+';color:'+(avail?'black':'white')+';padding:6px 12px;border-radius:15px;font-weight:bold;font-size:12px;">'+(avail?'AVAILABLE':'BOOKED / BLOCKED')+'</span>';div.appendChild(row);});let h2=document.createElement('h4');h2.textContent='🏠 Airbnb / BnB - Status';h2.style.marginTop='15px';div.appendChild(h2);ROOMS_DATA["Airbnb / BnB"].forEach(function(r){let avail=isAvailable(r.name);let count=getBookingsForRoom(r.name).length;let row=document.createElement('div');row.className='toggle-row';row.innerHTML='<div><b>'+r.name+' - Unit '+ROOM_NUMBERS[r.name]+'</b><br><span style="font-size:12px;">'+(avail?'✅ Available':'❌ Fully Booked - Blocked')+' | Active Bookings: '+count+'</span></div><span style="background:'+(avail?'#00E676':'#FF0000')+';color:'+(avail?'black':'white')+';padding:6px 12px;border-radius:15px;font-weight:bold;font-size:12px;">'+(avail?'AVAILABLE':'BOOKED / BLOCKED')+'</span>';div.appendChild(row);});let h3=document.createElement('h4');h3.textContent='🎉 Other Hotel Facilities - Status';h3.style.marginTop='15px';div.appendChild(h3);ROOMS_DATA["Other Hotel Facility"].forEach(function(r){let avail=isAvailable(r.name);let count=getBookingsForRoom(r.name).length;let row=document.createElement('div');row.className='toggle-row';row.innerHTML='<div><b>'+r.name+' - KSh '+r.price+' / Day</b><br><span style="font-size:12px;">'+(avail?'✅ Available':'❌ Fully Booked - Blocked')+' | Active Bookings: '+count+'</span></div><span style="background:'+(avail?'#00E676':'#FF0000')+';color:'+(avail?'black':'white')+';padding:6px 12px;border-radius:15px;font-weight:bold;font-size:12px;">'+(avail?'AVAILABLE':'BOOKED / BLOCKED')+'</span>';div.appendChild(row);});}
+function renderAdminBookings(){let div=document.getElementById('adminBookingsSection');div.innerHTML='<h4>📋 All Bookings - Total: '+BOOKINGS.length+' - Rooms + Facilities - Copy Retained Here</h4><p style="font-size:12px;color:#666;">Admin only - Guests cannot see this list. Every receipt is retained here.</p>';if(BOOKINGS.length===0){div.innerHTML+='<p style="text-align:center;color:#666;margin-top:10px;">No bookings yet.</p>';return;}BOOKINGS.forEach(function(b,idx){let d=document.createElement('div');d.style.cssText='background:#FFFBEB;padding:12px;border-radius:10px;margin-bottom:8px;border:1px solid #eee;';let dateLine=b.category==='Other Hotel Facility'?'Facility Date: '+b.checkIn+' to '+b.checkOut+' ('+b.nights+' days) | Time: '+(b.reqCheckInTime||'')+' to '+(b.reqCheckOutTime||'')+' | Purpose: '+(b.facPurpose||'-'):'Check-in: '+b.checkIn+' ('+(b.reqCheckInTime||'Standard')+') | Check-out: '+b.checkOut+' ('+(b.reqCheckOutTime||'Standard')+') | '+b.nights+' nights';d.innerHTML='<b>'+b.id+' - '+b.name+' - '+(b.status||'Confirmed')+'</b><br>Category: '+(b.category||'')+' | Room / Facility: '+b.room+' - Room '+b.roomNo+'<br>Phone: '+b.phone+' | ID: '+b.idNo+'<br>'+dateLine+'<br>Total: KSh '+b.total+' | '+b.pay+' | Code: '+b.code+'<br>Special Request: '+(b.req||'-')+'<br><div style="background:white;padding:10px;border-radius:8px;margin-top:8px;"><b>Admin - Adjust Check-in / Check-out:</b><br><label style="font-size:12px;">New Check-in / Start Date</label><input type="date" id="adminCin-'+idx+'" value="'+b.checkIn+'"><label style="font-size:12px;">New Check-out / End Date</label><input type="date" id="adminCout-'+idx+'" value="'+b.checkOut+'"><button onclick="adminAdjustDates('+idx+')" style="background:#00E676;border:none;padding:10px;border-radius:8px;font-weight:bold;width:100%;margin-top:6px;cursor:pointer;">Save New Dates</button></div><button onclick="adminCancelBooking(\''+b.id+'\')" style="background:#FF0000;color:white;border:none;padding:8px 12px;border-radius:8px;margin-top:6px;cursor:pointer;">Cancel This Booking</button> <button onclick="showReceiptById(\''+b.id+'\')" style="background:#0F1B3D;color:white;border:none;padding:8px 12px;border-radius:8px;margin-top:6px;cursor:pointer;">View Receipt - Admin Copy</button>';div.appendChild(d);});}
+function adminAdjustDates(idx){let b=BOOKINGS[idx];let newCin=document.getElementById('adminCin-'+idx).value;let newCout=document.getElementById('adminCout-'+idx).value;if(!newCin||!newCout) return alert('Please select both dates');let nights=b.category==='Other Hotel Facility'?Math.round((new Date(newCout)-new Date(newCin))/(1000*60*60*24))+1:Math.round((new Date(newCout)-new Date(newCin))/(1000*60*60*24));if(nights<=0) return alert('Check-out must be after Check-in');b.checkIn=newCin;b.checkOut=newCout;b.nights=nights;b.total=b.price*nights;localStorage.setItem('faraja_bookings',JSON.stringify(BOOKINGS));renderAdminBookings();toast('Dates updated for '+b.id+' - New Total KSh '+b.total);}
+function adminCancelBooking(id){if(!confirm('Are you sure you want to cancel booking '+id+'?')) return;let b=BOOKINGS.find(function(x){return x.id===id;});if(b) b.status='Cancelled';localStorage.setItem('faraja_bookings',JSON.stringify(BOOKINGS));renderAdminBookings();renderAdminRooms();renderRoomCards();toast('Booking '+id+' Cancelled');}
+function saveAvailability(){AVAILABILITY=JSON.parse(JSON.stringify(TEMP_AVAILABILITY));localStorage.setItem('faraja_availability',JSON.stringify(AVAILABILITY));renderRoomCards();renderAdminRooms();toast('Availability Saved! Password worked.');}
+function resetAvailability(){TEMP_AVAILABILITY=JSON.parse(JSON.stringify(DEFAULT_AVAILABILITY));AVAILABILITY=JSON.parse(JSON.stringify(DEFAULT_AVAILABILITY));localStorage.setItem('faraja_availability',JSON.stringify(AVAILABILITY));renderAdminAvail();renderRoomCards();toast('All rooms set to Available');}
+function fillRoomSelects(){let bookRoom=document.getElementById('bookRoom');bookRoom.innerHTML='';if(!CURRENT_CATEGORY){let o2=document.createElement('option');o2.text='Please Choose Hotel OR Airbnb OR Facilities First';bookRoom.appendChild(o2);return;}let catLabel=getCurrentCategoryLabel();ROOMS_DATA[catLabel].forEach(function(r){let o2=document.createElement('option');o2.text=r.label+(isAvailable(r.name)?' - Available':' - Fully Booked');o2.value=r.label;o2.disabled=!isAvailable(r.name);bookRoom.appendChild(o2);});updateTotal();}
+function getPrice(roomText){let all=ROOMS_DATA["Hotel Guest Room"].concat(ROOMS_DATA["Airbnb / BnB"]).concat(ROOMS_DATA["Other Hotel Facility"]);for(let i=0;i<all.length;i++){if(roomText.includes(all[i].name)) return all[i].price;}return 2000;}
+function getRoomName(roomText){let all=ROOMS_DATA["Hotel Guest Room"].concat(ROOMS_DATA["Airbnb / BnB"]).concat(ROOMS_DATA["Other Hotel Facility"]);for(let i=0;i<all.length;i++){if(roomText.includes(all[i].name)) return all[i].name;}return 'Single';}
+function selectRoom(category,type){if(!isAvailable(type)) return alert('Sorry, '+type+' is Fully Booked. Please choose another.');setCategory(category);let catLabel=getCurrentCategoryLabel();let all=ROOMS_DATA[catLabel];for(let i=0;i<all.length;i++){if(all[i].name===type){document.getElementById('bookRoom').value=all[i].label;}}updateTotal();document.getElementById('bookingBox').scrollIntoView({behavior:'smooth'});toast('You selected: '+catLabel+' - '+type);}
+function updateTotal(){let room=document.getElementById('bookRoom').value;let cat=getCurrentCategoryLabel();let price=getPrice(room);let roomName=getRoomName(room);let btn=document.getElementById('confirmBtn');if(room && room.indexOf('Please Choose')===-1 && !isAvailable(roomName)){document.getElementById('bookingTotal').innerHTML='❌ '+roomName+' is Fully Booked. Please choose another in '+cat;btn.disabled=true;btn.classList.add('btn-disabled');btn.textContent='Fully Booked - Cannot Book';return;}btn.disabled=false;btn.classList.remove('btn-disabled');btn.textContent='Confirm Booking - Get Receipt';if(CURRENT_CATEGORY==='Facility'){let cin=document.getElementById('bookFacStart').value;let cout=document.getElementById('bookFacEnd').value;if(!cin||!cout){document.getElementById('bookingTotal').textContent='TOTAL: Select Facility Start Date and End Date to see total';return;}let days=Math.round((new Date(cout)-new Date(cin))/(1000*60*60*24))+1;if(days<=0){document.getElementById('bookingTotal').textContent='End Date must be after Start Date';return;}let total=price*days;document.getElementById('bookingTotal').innerHTML=cat+' ONLY - '+getRoomName(room)+' - '+days+' days x KSh '+price+' / day = <b>TOTAL: KSh '+total+'</b>';}else{let cin=document.getElementById('bookCheckIn').value;let cout=document.getElementById('bookCheckOut').value;if(!cin||!cout){document.getElementById('bookingTotal').textContent='TOTAL: Select dates to see total';return;}let nights=Math.round((new Date(cout)-new Date(cin))/(1000*60*60*24));if(nights<=0){document.getElementById('bookingTotal').textContent='Check-out must be after Check-in';return;}let total=price*nights;document.getElementById('bookingTotal').innerHTML=cat+' ONLY - '+getRoomName(room)+' - '+nights+' nights x KSh '+price+' = <b>TOTAL: KSh '+total+'</b>';}let pay=document.getElementById('payMethod').value;let info='';if(pay.includes('Paybill')) info='Paybill: 247247 - Account: 555555 - '+HOTEL_NAME;if(pay.includes('Till')) info='Till: 454544 - '+HOTEL_NAME;if(pay.includes('M-Pesa')) info='M-Pesa: 0792485344 - Send to 0792485344 - '+HOTEL_NAME;if(pay.includes('Cash')) info='Pay on arrival at the hotel - Cash';document.getElementById('payInfo').textContent=info;}
+function confirmBooking(){if(!CURRENT_CATEGORY) return alert('Please choose Hotel OR Airbnb OR Facilities first.');let name=document.getElementById('custName').value.trim();let phone=document.getElementById('custPhone').value.trim();let id=document.getElementById('custID').value.trim();let email=document.getElementById('custEmail').value.trim();let roomText=document.getElementById('bookRoom').value;let cat=getCurrentCategoryLabel();let guests=document.getElementById('bookGuests').value;let pay=document.getElementById('payMethod').value;let code=document.getElementById('payCode').value.trim();let req=document.getElementById('specialReq').value.trim();if(!name||!phone||!id) return alert('Please fill in Name + Phone + ID / Passport');let cin,cout,nights,reqCinTime,reqCoutTime,facPurpose='-',total,price;let roomName=getRoomName(roomText);if(!isAvailable(roomName)) return alert('Sorry, '+roomName+' is Fully Booked. Please choose another in '+cat);price=getPrice(roomText);if(CURRENT_CATEGORY==='Facility'){cin=document.getElementById('bookFacStart').value;cout=document.getElementById('bookFacEnd').value;reqCinTime=document.getElementById('facStartTime').value;reqCoutTime=document.getElementById('facEndTime').value;facPurpose=document.getElementById('facPurpose').value;guests=document.getElementById('facPeople').value;if(!cin||!cout) return alert('Please select Facility Start Date and End Date');nights=Math.round((new Date(cout)-new Date(cin))/(1000*60*60*24))+1;if(nights<=0) return alert('End Date must be after Start Date');}else{cin=document.getElementById('bookCheckIn').value;cout=document.getElementById('bookCheckOut').value;reqCinTime=document.getElementById('reqCheckInTime').value;reqCoutTime=document.getElementById('reqCheckOutTime').value;if(!cin||!cout) return alert('Please select Check-in and Check-out');nights=Math.round((new Date(cout)-new Date(cin))/(1000*60*60*24));if(nights<=0) return alert('Check-out must be after Check-in');}total=price*nights;ROOM_NUMBERS[roomName]=ROOM_NUMBERS[roomName]+1;let roomNo=ROOM_NUMBERS[roomName];let bookingId='BK-'+Date.now().toString().slice(-5);let booking={id:bookingId,name:name,phone:phone,idNo:id,email:email,checkIn:cin,checkOut:cout,nights:nights,reqCheckInTime:reqCinTime,reqCheckOutTime:reqCoutTime,facPurpose:facPurpose,category:cat,room:roomName,roomNo:roomNo,guests:guests,price:price,total:total,pay:pay,code:code||'-',req:req||'-',date:new Date().toLocaleString(),status:'Confirmed'};BOOKINGS.unshift(booking);localStorage.setItem('faraja_bookings',JSON.stringify(BOOKINGS));showReceipt(booking);toast('Booking Confirmed! '+bookingId+' - '+cat);}
+function viewMyBookings(){let phone=document.getElementById('myPhoneLookup').value.trim();let id=document.getElementById('myIDLookup').value.trim();let div=document.getElementById('myBookingsPrivate');if(!phone||!id){div.innerHTML='<p style="color:red;">Please enter your Phone + ID to see your bookings.</p>';return;}let mine=BOOKINGS.filter(function(b){return b.phone.replace(/\s/g,'')===phone.replace(/\s/g,'') && String(b.idNo)===String(id);});if(mine.length===0){div.innerHTML='<p>No bookings found for this Phone + ID. Check your details.</p>';return;}div.innerHTML='<h4>Your Bookings - Private - Only You Can See This</h4>';mine.forEach(function(b){let d=document.createElement('div');d.style.cssText='background:#FFFBEB;padding:10px;border-radius:10px;margin-bottom:8px;';let dateLine=b.category==='Other Hotel Facility'?'Facility: '+b.checkIn+' to '+b.checkOut+' - '+b.nights+' days':'Check-in: '+b.checkIn+' ('+(b.reqCheckInTime||'Standard')+') | Check-out: '+b.checkOut+' ('+(b.reqCheckOutTime||'Standard')+') | '+b.nights+' nights';d.innerHTML='<b>'+b.id+' - '+b.name+' - '+(b.status||'Confirmed')+'</b><br>'+b.category+' - '+b.room+'<br>'+dateLine+'<br>Total: KSh '+b.total+' | '+b.pay+'<br><button onclick="showReceiptById(\''+b.id+'\')" style="background:#0F1B3D;color:white;border:none;padding:8px 12px;border-radius:8px;margin-top:6px;cursor:pointer;">View My Receipt</button> <button onclick="guestCancelBooking(\''+b.id+'\')" style="background:#FF0000;color:white;border:none;padding:8px 12px;border-radius:8px;margin-top:6px;cursor:pointer;">Cancel My Booking</button>';div.appendChild(d);});}
+function guestCancelBooking(id){if(!confirm('Are you sure you want to cancel your booking '+id+'?')) return;let b=BOOKINGS.find(function(x){return x.id===id;});if(b) b.status='Cancelled';localStorage.setItem('faraja_bookings',JSON.stringify(BOOKINGS));viewMyBookings();toast('Your booking '+id+' has been cancelled');}
+function makeReceipt(b){let html='<div style="text-align:center;"><b>'+HOTEL_NAME+'</b><br>'+HOTEL_LOCATION+'<br>Hotel + Airbnb + Facilities<br>Phone: '+HOTEL_MPESA+'<br>Email: '+HOTEL_EMAIL+'</div>';html+='<div style="border-top:1px dashed black;margin:8px 0;"></div>';html+='RECEIPT - BOOKING '+(b.status||'CONFIRMED')+'<br>';html+='Booking ID: '+b.id+'<br>Date: '+b.date+'<br>';html+='<div style="border-top:1px dashed black;margin:8px 0;"></div>';html+='<b>GUEST CONTACT:</b><br>';html+='Name: '+b.name+'<br>Phone: '+b.phone+'<br>ID / Passport: '+b.idNo+'<br>Email: '+(b.email||'-')+'<br>';html+='<div style="border-top:1px dashed black;margin:8px 0;"></div>';html+='<b>HOTEL CONTACT:</b><br>';html+='Hotel: '+HOTEL_NAME+'<br>Phone / WhatsApp: '+HOTEL_MPESA+'<br>Email: '+HOTEL_EMAIL+'<br>Location: '+HOTEL_LOCATION+'<br>';html+='<div style="border-top:1px dashed black;margin:8px 0;"></div>';html+='<b>BOOKING DETAILS:</b><br>';html+='Category: '+(b.category||'')+'<br>Room / Facility: '+b.room+'<br>Number: '+b.roomNo+'<br>Guests / People: '+b.guests+'<br>';if(b.category==='Other Hotel Facility') html+='Purpose: '+(b.facPurpose||'-')+'<br>';html+='<div style="border-top:1px dashed black;margin:8px 0;"></div>';if(b.category==='Other Hotel Facility'){html+='<b>FACILITY DATES & TIMES:</b><br>';html+='Start Date: '+b.checkIn+' - '+(b.reqCheckInTime||'')+'<br>End Date: '+b.checkOut+' - '+(b.reqCheckOutTime||'')+'<br>Days: '+b.nights+' days<br>';}else{html+='<b>DATES & TIMES:</b><br>';html+='Check-in: '+b.checkIn+' - '+(b.reqCheckInTime||'Standard - 12:00 PM')+'<br>Check-out: '+b.checkOut+' - '+(b.reqCheckOutTime||'Standard - 10:00 AM')+'<br>Nights: '+b.nights+' nights<br>';}html+='<div style="border-top:1px dashed black;margin:8px 0;"></div>';let unit=b.category==='Other Hotel Facility'?'days':'nights';html+='Price: KSh '+b.price+' x '+b.nights+' '+unit+'<br>';html+='<b>TOTAL: KSh '+b.total+'</b><br>';html+='Payment: '+b.pay+' | Code: '+b.code+'<br>';html+='Special Request: '+b.req+'<br>';html+='<div style="border-top:1px dashed black;margin:8px 0;"></div>';html+='<div style="text-align:center;">Thank you for booking with FARAJA HOTEL<br>Welcome Again!<br>WhatsApp Hotel: '+HOTEL_MPESA+'<br>Paybill 247247 - Acc 555555 | Till 454544 | M-Pesa 0792485344</div>';return html;}
+function showReceipt(b){LAST_BOOKING=b;document.getElementById('receiptContent').innerHTML=makeReceipt(b);document.getElementById('receiptModal').classList.add('show');}
+function showReceiptById(id){let b=BOOKINGS.find(function(x){return x.id===id;});if(b) showReceipt(b);}
+function closeReceipt(){document.getElementById('receiptModal').classList.remove('show');}
+function sendReceiptWA(){if(!LAST_BOOKING) return alert('No receipt');let b=LAST_BOOKING;let text='Thank you for booking with FARAJA HOTEL\n\nRECEIPT - '+HOTEL_NAME+'\nBooking: '+b.id+'\n\nGUEST CONTACT:\nName: '+b.name+'\nPhone: '+b.phone+'\nID: '+b.idNo+'\n\nHOTEL CONTACT:\nHotel: '+HOTEL_NAME+'\nPhone: '+HOTEL_MPESA+'\nEmail: '+HOTEL_EMAIL+'\nLocation: '+HOTEL_LOCATION+'\n\nBOOKING DETAILS:\nCategory: '+b.category+'\nRoom / Facility: '+b.room+'\nGuests: '+b.guests+'\n\nDATES:\nStart: '+b.checkIn+' - '+(b.reqCheckInTime||'')+'\nEnd: '+b.checkOut+' - '+(b.reqCheckOutTime||'')+'\nDays / Nights: '+b.nights+'\n\nTOTAL: KSh '+b.total+'\nPayment: '+b.pay+' | Code: '+b.code+'\nPayment Details: Paybill 247247 - Acc 555555 | Till 454544 | M-Pesa 0792485344\n\nThank you for booking with FARAJA HOTEL - Welcome Again!\n\nNOTE: A copy is also retained in Admin Side.';let phone=String(b.phone).replace(/\D/g,'');if(phone.indexOf('0')===0) phone='254'+phone.slice(1);if(phone.length<10) return alert('Guest phone number is not valid. Please check the phone number you entered: '+b.phone);window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(text),'_blank');toast('Receipt sent to YOUR WhatsApp - Guest: '+b.phone+' - Copy kept in Admin');}
+function downloadReceiptImage(){if(!LAST_BOOKING) return alert('No receipt');let b=LAST_BOOKING;let canvas=document.createElement('canvas');canvas.width=600;canvas.height=980;let ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,600,980);ctx.fillStyle='#FF0080';ctx.fillRect(0,0,600,110);ctx.fillStyle='white';ctx.font='bold 32px Arial';ctx.textAlign='center';ctx.fillText('FARAJA HOTEL',300,45);ctx.font='16px Arial';ctx.fillText('Malindi Town | Phone: 0792485344',300,72);ctx.fillText('Email: info@farajahotel.com',300,95);ctx.fillStyle='black';ctx.textAlign='left';ctx.font='bold 20px Arial';ctx.fillText('RECEIPT - BOOKING CONFIRMED',30,145);ctx.font='16px Arial';let y=175;function line(label,value){ctx.fillText(label+': '+value,30,y);y+=30;}function title(t){y+=10;ctx.font='bold 17px Arial';ctx.fillText(t,30,y);ctx.font='16px Arial';y+=30;}line('Booking ID',b.id);line('Date',b.date);title('GUEST CONTACT');line('Name',b.name);line('Phone',b.phone);line('ID / Passport',b.idNo);title('HOTEL CONTACT');line('Hotel','FARAJA HOTEL');line('Phone','0792485344');line('Email','info@farajahotel.com');line('Location','Malindi Town');title('BOOKING DETAILS');line('Category',b.category);line('Room / Facility',b.room);line('Guests',b.guests);title('DATES & TIMES');line('Start',b.checkIn+' - '+(b.reqCheckInTime||''));line('End',b.checkOut+' - '+(b.reqCheckOutTime||''));line('Days / Nights',b.nights+'');title('PAYMENT');line('Price','KSh '+b.price+' x '+b.nights);ctx.font='bold 20px Arial';line('TOTAL','KSh '+b.total);ctx.font='16px Arial';line('Payment',b.pay+' | Code: '+b.code);y+=20;ctx.fillStyle='#FF0080';ctx.textAlign='center';ctx.font='bold 16px Arial';ctx.fillText('Thank you for booking with FARAJA HOTEL',300,y);ctx.fillText('Welcome Again!',300,y+25);ctx.font='14px Arial';ctx.fillStyle='#666';ctx.fillText('Copy retained in Admin Side',300,y+50);let link=document.createElement('a');link.download='FARAJA-HOTEL-Receipt-'+b.id+'.png';link.href=canvas.toDataURL('image/png');link.click();alert('Receipt Image Downloaded To YOUR Phone - Guest Phone.\n\nNow open YOUR WhatsApp and send this image to whoever you want.\n\nIt did NOT go to Hotel WhatsApp.\nA copy is still kept in Admin Side - Admin > All Bookings > View Receipt.');}
+function printReceipt(){if(!LAST_BOOKING) return alert('No receipt');let w=window.open('','_blank');w.document.write('<html><body>'+makeReceipt(LAST_BOOKING)+'</body></html>');w.document.close();w.print();}
+function chatHotel(){let msg='Hello FARAJA HOTEL Malindi, I would like to ask about Hotel Guest Rooms, Airbnb / BnB, Facilities, and Taxi to Malindi Airport - Prices and Availability';window.open('https://wa.me/'+HOTEL_PHONE+'?text='+encodeURIComponent(msg),'_blank');}
 renderRoomCards();
 fillRoomSelects();
 renderPublicEvents();
@@ -1281,6 +497,7 @@ document.getElementById('bookFacStart').addEventListener('change', updateTotal);
 document.getElementById('bookFacEnd').addEventListener('change', updateTotal);
 document.getElementById('bookRoom').addEventListener('change', updateTotal);
 document.getElementById('payMethod').addEventListener('change', updateTotal);
+try { var ab = document.getElementById('adminBtn'); if (ab) { ab.addEventListener('click', function(e){ e.preventDefault(); openAdmin(); }); } } catch(e) { console.log('admin backup error', e); }
 </script>
 </body>
 </html>
