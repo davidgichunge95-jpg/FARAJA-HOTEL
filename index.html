@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FARAJA HOTEL - Malindi Town</title>
+<title>FARAJA HOTEL - Malindi Town - Hotel + Airbnb</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
 body { background: linear-gradient(180deg, #FFE4F1 0%, #FFF9C4 40%, #B2F5EA 100%); }
@@ -27,55 +27,82 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 .btn-orange { background: linear-gradient(90deg, #FF0080, #FF8A00); color: white; font-size: 18px; box-shadow: 0 4px 0 #0F1B3D; }
 .btn-green { background: #00E676; color: black; border: 2px solid #0F1B3D; }
 .btn-dark { background: #0F1B3D; color: #FFFF00; }
+.btn-disabled { background: #999 !important; color: white !important; cursor: not-allowed !important; box-shadow: none !important; }
+.cat-btn { padding: 12px 20px; border-radius: 25px; border: 3px solid #FF0080; background: white; font-weight: 900; cursor: pointer; }
+.cat-btn.active { background: #FF0080; color: white; }
 .rooms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
 .card { background: white; border: 3px solid #FFD600; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(255,0,128,0.3); }
+.card.unavailable { opacity: 0.6; border-color: #999; }
 .card img { width: 100%; height: 180px; object-fit: cover; }
 .card-body { padding: 12px; }
 .price { font-weight: 900; font-size: 24px; color: #FF0080; text-shadow: 1px 1px 0 #FFD600; }
+.cat-tag { display: inline-block; padding: 4px 10px; border-radius: 15px; font-size: 11px; font-weight: bold; margin-bottom: 6px; }
+.tag-hotel { background: #FF0080; color: white; }
+.tag-bnb { background: #00E676; color: black; }
+.avail-yes { display: inline-block; background: #00E676; color: black; padding: 5px 12px; border-radius: 15px; font-size: 12px; font-weight: 900; margin: 6px 0; }
+.avail-no { display: inline-block; background: #FF0000; color: white; padding: 5px 12px; border-radius: 15px; font-size: 12px; font-weight: 900; margin: 6px 0; }
 .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; padding: 20px; overflow: auto; z-index: 100; }
 .modal.show { display: block; }
-.modal-card { max-width: 450px; margin: 30px auto; background: white; padding: 20px; border-radius: 15px; }
+.modal-card { max-width: 500px; margin: 30px auto; background: white; padding: 20px; border-radius: 15px; }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0F1B3D; color: #FFFF00; padding: 12px 20px; border-radius: 20px; display: none; font-weight: bold; z-index: 200; }
+.toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 2px solid #eee; border-radius: 10px; margin-bottom: 8px; }
+.toggle-row b { font-size: 14px; }
+.switch { position: relative; width: 55px; height: 28px; background: #ccc; border-radius: 20px; cursor: pointer; flex-shrink: 0; }
+.switch.on { background: #00E676; }
+.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; background: white; border-radius: 50%; transition: 0.2s; }
+.switch.on::after { left: 30px; }
 @media (max-width: 700px) { .rooms { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
 <header>
-<div><h1>FARAJA <span>HOTEL</span></h1><p>Malindi Town - Hotel + Airbnb - Guest Rooms</p></div>
+<div><h1>FARAJA <span>HOTEL</span></h1><p>Malindi Town - Hotel + Airbnb - Guest Rooms & BnB</p></div>
+<div style="display:flex;gap:8px;">
+<button onclick="openAdmin()">Hotel Admin</button>
 <button onclick="document.getElementById('searchBox').scrollIntoView({behavior:'smooth'})">Book Now</button>
+</div>
 </header>
 
 <div class="hero">
-<h2>Karibu <span>FARAJA HOTEL</span></h2>
-<p>Malindi Town - Clean Guest Rooms, Bei Poa, Karibu Baharini!</p>
-<span class="badge">★ Airbnb Listed</span>
-<span class="badge2">✓ Direct Booking - No Commission</span>
+<h2>Welcome To <span>FARAJA HOTEL</span></h2>
+<p>Malindi Town - Choose Hotel Guest Rooms OR Airbnb BnB - Best Prices, Near The Beach!</p>
+<span class="badge">🏨 Hotel Guest Rooms</span>
+<span class="badge2">🏠 Airbnb / BnB Apartments</span>
 </div>
 
 <div class="wrap">
 <div class="box" id="searchBox">
-<h3>🔍 Search Room</h3>
+<h3>🔍 Search & Book - Choose Your Category</h3>
+<div style="display:flex;gap:10px;justify-content:center;margin:12px 0;flex-wrap:wrap;">
+<button class="cat-btn active" id="btnAll" onclick="filterCategory('All')">All Rooms</button>
+<button class="cat-btn" id="btnHotel" onclick="filterCategory('Hotel')">🏨 Hotel Guest Rooms</button>
+<button class="cat-btn" id="btnBnb" onclick="filterCategory('BnB')">🏠 Airbnb / BnB</button>
+</div>
 <div class="row">
 <div><label>Check-in Date</label><input type="date" id="checkIn"></div>
 <div><label>Check-out Date</label><input type="date" id="checkOut"></div>
-<div><label>Guests</label><select id="guests"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests - Family</option></select></div>
-<div><label>Room Type</label><select id="roomType"><option>Single - KSh 2,000</option><option>Double - KSh 3,500</option><option>Executive - KSh 4,500</option><option>Deluxe - KSh 6,000</option></select></div>
+<div><label>Guests</label><select id="guests"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests - Family</option><option>5 Guests</option><option>6 Guests</option></select></div>
+<div><label>Category</label><select id="categorySelect" onchange="syncCategory()"><option>Hotel Guest Room</option><option>Airbnb / BnB</option></select></div>
+<div><label>Room / Apartment</label><select id="roomType"></select></div>
 </div>
 <button class="btn btn-orange" onclick="searchRooms()">Check Availability</button>
 <p id="searchResult" style="text-align:center;margin-top:10px;font-weight:bold;color:#16A34A;"></p>
 </div>
 
-<div class="rooms">
-<div class="card"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=600&q=80"><div class="card-body"><h3>Single Guest Room</h3><p>1 Bed - 1 Guest - WiFi - TV - Bathroom</p><p class="price">KSh 2,000 / night</p><button class="btn btn-orange" onclick="selectRoom('Single')">Book Single</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80"><div class="card-body"><h3>Double Guest Room</h3><p>1 Double Bed - 2 Guests - WiFi - TV - Bathroom</p><p class="price">KSh 3,500 / night</p><button class="btn btn-orange" onclick="selectRoom('Double')">Book Double</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=600&q=80"><div class="card-body"><h3>Executive Room</h3><p>King Bed - 2 Guests - WiFi - TV - Fridge - Breakfast</p><p class="price">KSh 4,500 / night</p><button class="btn btn-orange" onclick="selectRoom('Executive')">Book Executive</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=600&q=80"><div class="card-body"><h3>Deluxe Room</h3><p>King Bed + Sofa - 3 Guests - WiFi - TV - Fridge - Kitchen - Breakfast</p><p class="price">KSh 6,000 / night</p><button class="btn btn-orange" onclick="selectRoom('Deluxe')">Book Deluxe</button></div></div>
+<div id="hotelSection">
+<h3 style="text-align:center;margin:10px 0;">🏨 HOTEL GUEST ROOMS - Malindi Town</h3>
+<div class="rooms" id="hotelRoomsGrid"></div>
 </div>
 
-<div class="box" style="border-color:#0F1B3D;">
+<div id="bnbSection">
+<h3 style="text-align:center;margin:20px 0 10px 0;">🏠 AIRBNB / BnB APARTMENTS - Malindi Town</h3>
+<div class="rooms" id="bnbRoomsGrid"></div>
+</div>
+
+<div class="box" style="border-color:#0F1B3D;margin-top:20px;">
 <h3 style="text-align:center;">⭐ FARAJA HOTEL SERVICES</h3>
-<p style="text-align:center;color:#666;">Free for Guests - Karibu Faraja Hotel - Malindi</p>
+<p style="text-align:center;color:#666;">Free for Guests - Welcome to Faraja Hotel - Malindi</p>
 <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;">
 <div style="background:#FFE4F1;padding:14px;border-radius:12px;text-align:center;"><div style="font-size:30px;">🧖‍♀️</div><h4>Spa</h4><p style="font-size:12px;color:#666;">Massage, Steam, Relax - Open 8am - 8pm</p><button class="btn btn-dark" onclick="bookService('Spa')">Book Spa</button></div>
 <div style="background:#FFF9C4;padding:14px;border-radius:12px;text-align:center;"><div style="font-size:30px;">🏋️</div><h4>Gym</h4><p style="font-size:12px;color:#666;">Modern Gym - Free for Guests - Open 5am - 10pm</p><button class="btn btn-dark" onclick="bookService('Gym')">Book Gym</button></div>
@@ -90,12 +117,12 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 <div class="row"><div><label>Full Name *</label><input id="custName" placeholder="e.g. David Gichunge"></div><div><label>Phone Number *</label><input id="custPhone" placeholder="e.g. 0712 345 678"></div></div>
 <div class="row"><div><label>ID / Passport Number *</label><input id="custID" placeholder="e.g. 34567890"></div><div><label>Email (Optional)</label><input id="custEmail" placeholder="e.g. david@gmail.com"></div></div>
 <div class="row"><div><label>Check-in Date *</label><input type="date" id="bookCheckIn"></div><div><label>Check-out Date *</label><input type="date" id="bookCheckOut"></div></div>
-<div class="row"><div><label>Room Booked</label><select id="bookRoom"><option>Single - KSh 2,000</option><option>Double - KSh 3,500</option><option>Executive - KSh 4,500</option><option>Deluxe - KSh 6,000</option></select></div><div><label>Number of Guests</label><select id="bookGuests"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option></select></div></div>
-<div class="row"><div><label>Payment Method</label><select id="payMethod"><option>M-Pesa</option><option>Paybill</option><option>Till</option><option>Cash - Pay on Arrival</option></select></div><div><label>M-Pesa Code *</label><input id="payCode" placeholder="e.g. QK123ABC - au - kama Cash"></div></div>
-<label>Special Request</label><input id="specialReq" placeholder="e.g. Need extra bed, Late check-in 11pm, Need breakfast">
-<div id="bookingTotal" style="background:#FFFBEB;padding:12px;border-radius:10px;font-weight:bold;margin:10px 0;text-align:center;">TOTAL: Chagua dates ili kuona total</div>
+<div class="row"><div><label>Category *</label><select id="bookCategory"><option>Hotel Guest Room</option><option>Airbnb / BnB</option></select></div><div><label>Room / Apartment Booked</label><select id="bookRoom"></select></div></div>
+<div class="row"><div><label>Number of Guests</label><select id="bookGuests"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option><option>6 Guests</option><option>8 Guests</option></select></div><div><label>Payment Method</label><select id="payMethod"><option>M-Pesa</option><option>Paybill</option><option>Till</option><option>Cash - Pay on Arrival</option></select></div></div>
+<div class="row"><div><label>M-Pesa Code *</label><input id="payCode" placeholder="e.g. QK123ABC - or - if Cash"></div><div><label>Special Request</label><input id="specialReq" placeholder="e.g. Need extra bed, Late check-in 11pm, Need breakfast"></div></div>
+<div id="bookingTotal" style="background:#FFFBEB;padding:12px;border-radius:10px;font-weight:bold;margin:10px 0;text-align:center;">TOTAL: Select dates to see total</div>
 <p id="payInfo" style="background:#FFFBEB;padding:10px;border-radius:10px;font-size:13px;text-align:center;"></p>
-<button class="btn btn-green" onclick="confirmBooking()">Confirm Booking - Get Receipt</button>
+<button class="btn btn-green" id="confirmBtn" onclick="confirmBooking()">Confirm Booking - Get Receipt</button>
 <button class="btn btn-dark" onclick="chatHotel()">Contact Hotel - WhatsApp</button>
 </div>
 
@@ -114,10 +141,26 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 </div>
 </div>
 
+<div class="modal" id="adminModal">
+<div class="modal-card">
+<h3>🔐 Hotel Admin - Room Availability</h3>
+<p style="color:#666;font-size:13px;margin:8px 0;">Only the hotel can change this. Turn OFF a room when it is fully booked. Guests will not be able to book it.</p>
+<div id="adminList"></div>
+<div class="row" style="margin-top:12px;">
+<div><label>Admin Password</label><input type="password" id="adminPass" placeholder="Enter 1234"></div>
+</div>
+<button class="btn btn-green" onclick="saveAvailability()">Save Availability</button>
+<button class="btn btn-dark" onclick="resetAvailability()">Reset All To Available</button>
+<button class="btn" style="background:#E5E7EB;" onclick="closeAdmin()">Close</button>
+<p style="font-size:12px;color:#999;text-align:center;margin-top:8px;">Demo Password: 1234 - Change it in the code to your own password</p>
+</div>
+</div>
+
 <div class="modal" id="receiptModal">
 <div class="modal-card" style="max-width:450px;">
 <div id="receiptContent" style="background:white;color:black;padding:15px;border:1px dashed black;font-family:'Courier New',monospace;font-size:13px;line-height:1.7;"></div>
-<button class="btn btn-green" onclick="sendReceiptWA()">Send Receipt - WhatsApp Mteja</button>
+<button class="btn btn-green" onclick="sendReceiptWA()">Send Receipt Text - WhatsApp Guest</button>
+<button class="btn btn-orange" onclick="downloadReceiptImage()">Download Real Receipt Image - Send in WhatsApp</button>
 <button class="btn btn-dark" onclick="printReceipt()">Print Receipt</button>
 <button class="btn" style="background:#E5E7EB;" onclick="closeReceipt()">Close</button>
 </div>
@@ -133,27 +176,157 @@ let HOTEL_EMAIL = "info@farajahotel.com";
 let HOTEL_PAYBILL = "522522";
 let HOTEL_TILL = "123456";
 let HOTEL_MPESA = "0792485344";
+let ADMIN_PASSWORD = "1234";
 let BOOKINGS = JSON.parse(localStorage.getItem('faraja_bookings') || '[]');
 let LAST_BOOKING = null;
-let ROOM_NUMBERS = { "Single": 101, "Double": 201, "Executive": 301, "Deluxe": 401 };
+let ROOM_NUMBERS = { "Single": 101, "Double": 201, "Executive": 301, "Deluxe": 401, "Studio Apartment": 501, "1 Bedroom Apartment": 601, "2 Bedroom Apartment": 701, "Private Villa": 801 };
+let DEFAULT_AVAILABILITY = { "Single": true, "Double": true, "Executive": true, "Deluxe": true, "Studio Apartment": true, "1 Bedroom Apartment": true, "2 Bedroom Apartment": true, "Private Villa": true };
+let AVAILABILITY = JSON.parse(localStorage.getItem('faraja_availability') || JSON.stringify(DEFAULT_AVAILABILITY));
+let ROOMS_DATA = {
+  "Hotel Guest Room": [
+    { name: "Single", price: 2000, label: "Single - KSh 2,000", desc: "1 Bed - 1 Guest - WiFi - TV - Bathroom", img: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=600&q=80" },
+    { name: "Double", price: 3500, label: "Double - KSh 3,500", desc: "1 Double Bed - 2 Guests - WiFi - TV - Bathroom", img: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80" },
+    { name: "Executive", price: 4500, label: "Executive - KSh 4,500", desc: "King Bed - 2 Guests - WiFi - TV - Fridge - Breakfast", img: "https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=600&q=80" },
+    { name: "Deluxe", price: 6000, label: "Deluxe - KSh 6,000", desc: "King Bed + Sofa - 3 Guests - WiFi - TV - Fridge - Kitchen - Breakfast", img: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=600&q=80" }
+  ],
+  "Airbnb / BnB": [
+    { name: "Studio Apartment", price: 3000, label: "Studio Apartment - KSh 3,000", desc: "1 Bed - 2 Guests - Kitchen - WiFi - TV - Self Catering", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" },
+    { name: "1 Bedroom Apartment", price: 5000, label: "1 Bedroom Apartment - KSh 5,000", desc: "1 Bedroom - 4 Guests - Kitchen - WiFi - TV - Balcony", img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&q=80" },
+    { name: "2 Bedroom Apartment", price: 8000, label: "2 Bedroom Apartment - KSh 8,000", desc: "2 Bedrooms - 6 Guests - Full Kitchen - WiFi - TV - Balcony - Sea View", img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&q=80" },
+    { name: "Private Villa", price: 15000, label: "Private Villa - KSh 15,000", desc: "3 Bedrooms - 8 Guests - Private Pool - Full Kitchen - WiFi - Parking", img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80" }
+  ]
+};
 function toast(msg) {
   let t = document.getElementById('toast');
   t.textContent = msg;
   t.style.display = 'block';
   setTimeout(function() { t.style.display = 'none'; }, 2500);
 }
+function isAvailable(roomName) { return AVAILABILITY[roomName] !== false; }
+function renderRoomCards() {
+  let hotelGrid = document.getElementById('hotelRoomsGrid');
+  let bnbGrid = document.getElementById('bnbRoomsGrid');
+  hotelGrid.innerHTML = '';
+  bnbGrid.innerHTML = '';
+  ROOMS_DATA["Hotel Guest Room"].forEach(function(r) {
+    let avail = isAvailable(r.name);
+    let div = document.createElement('div');
+    div.className = 'card' + (avail ? '' : ' unavailable');
+    div.innerHTML = '<img src="' + r.img + '"><div class="card-body"><span class="cat-tag tag-hotel">HOTEL GUEST ROOM</span><h3>' + r.name + '</h3><p>' + r.desc + '</p><p class="price">KSh ' + r.price + ' / night</p>' + (avail ? '<span class="avail-yes">✅ Available</span>' : '<span class="avail-no">❌ Fully Booked</span>') + '<button class="btn ' + (avail ? 'btn-orange' : 'btn-disabled') + '" ' + (avail ? 'onclick="selectRoom(\'Hotel\',\'' + r.name + '\')"' : 'disabled') + '>' + (avail ? 'Book ' + r.name : 'Fully Booked - Cannot Book') + '</button></div>';
+    hotelGrid.appendChild(div);
+  });
+  ROOMS_DATA["Airbnb / BnB"].forEach(function(r) {
+    let avail = isAvailable(r.name);
+    let div = document.createElement('div');
+    div.className = 'card' + (avail ? '' : ' unavailable');
+    div.innerHTML = '<img src="' + r.img + '"><div class="card-body"><span class="cat-tag tag-bnb">AIRBNB / BnB</span><h3>' + r.name + '</h3><p>' + r.desc + '</p><p class="price">KSh ' + r.price + ' / night</p>' + (avail ? '<span class="avail-yes">✅ Available</span>' : '<span class="avail-no">❌ Fully Booked</span>') + '<button class="btn ' + (avail ? 'btn-green' : 'btn-disabled') + '" ' + (avail ? 'onclick="selectRoom(\'BnB\',\'' + r.name + '\')"' : 'disabled') + '>' + (avail ? 'Book ' + r.name : 'Fully Booked - Cannot Book') + '</button></div>';
+    bnbGrid.appendChild(div);
+  });
+  fillRoomSelects();
+}
+function openAdmin() {
+  let list = document.getElementById('adminList');
+  list.innerHTML = '';
+  let all = ROOMS_DATA["Hotel Guest Room"].concat(ROOMS_DATA["Airbnb / BnB"]);
+  all.forEach(function(r) {
+    let avail = isAvailable(r.name);
+    let row = document.createElement('div');
+    row.className = 'toggle-row';
+    row.innerHTML = '<div><b>' + r.name + '</b><br><span style="font-size:12px;color:#666;">KSh ' + r.price + ' / night - ' + (avail ? 'Available' : 'Fully Booked') + '</span></div><div class="switch ' + (avail ? 'on' : '') + '" onclick="toggleAdmin(this, \'' + r.name + '\')"></div>';
+    row.dataset.room = r.name;
+    list.appendChild(row);
+  });
+  document.getElementById('adminModal').classList.add('show');
+}
+function toggleAdmin(el, roomName) {
+  el.classList.toggle('on');
+  let isOn = el.classList.contains('on');
+  el.parentElement.querySelector('span').textContent = 'KSh ' + getPrice(roomName + ' - KSh') + ' / night - ' + (isOn ? 'Available' : 'Fully Booked');
+  el.dataset.value = isOn ? 'true' : 'false';
+  el.dataset.room = roomName;
+}
+function closeAdmin() { document.getElementById('adminModal').classList.remove('show'); }
+function saveAvailability() {
+  let pass = document.getElementById('adminPass').value;
+  if (pass !== ADMIN_PASSWORD) return alert('Wrong Admin Password. Please enter the correct password.');
+  let switches = document.querySelectorAll('#adminList .switch');
+  switches.forEach(function(sw) {
+    let room = sw.dataset.room || sw.parentElement.dataset.room;
+    if (room) AVAILABILITY[room] = sw.classList.contains('on');
+  });
+  localStorage.setItem('faraja_availability', JSON.stringify(AVAILABILITY));
+  renderRoomCards();
+  closeAdmin();
+  toast('Availability Saved!');
+}
+function resetAvailability() {
+  AVAILABILITY = JSON.parse(JSON.stringify(DEFAULT_AVAILABILITY));
+  localStorage.setItem('faraja_availability', JSON.stringify(AVAILABILITY));
+  renderRoomCards();
+  openAdmin();
+  toast('All rooms set to Available');
+}
+function fillRoomSelects() {
+  let cat = document.getElementById('categorySelect').value;
+  let roomSelect = document.getElementById('roomType');
+  roomSelect.innerHTML = '';
+  ROOMS_DATA[cat].forEach(function(r) {
+    let o = document.createElement('option');
+    o.text = r.label + (isAvailable(r.name) ? ' - Available' : ' - Fully Booked');
+    o.value = r.label;
+    o.disabled = !isAvailable(r.name);
+    roomSelect.appendChild(o);
+  });
+  let bookCat = document.getElementById('bookCategory').value;
+  let bookRoom = document.getElementById('bookRoom');
+  let prev = bookRoom.value;
+  bookRoom.innerHTML = '';
+  ROOMS_DATA[bookCat].forEach(function(r) {
+    let o = document.createElement('option');
+    o.text = r.label + (isAvailable(r.name) ? ' - Available' : ' - Fully Booked');
+    o.value = r.label;
+    o.disabled = !isAvailable(r.name);
+    bookRoom.appendChild(o);
+  });
+  if (prev) bookRoom.value = prev;
+  updateTotal();
+}
+function syncCategory() {
+  let cat = document.getElementById('categorySelect').value;
+  document.getElementById('bookCategory').value = cat;
+  fillRoomSelects();
+}
+function filterCategory(type) {
+  document.getElementById('btnAll').classList.remove('active');
+  document.getElementById('btnHotel').classList.remove('active');
+  document.getElementById('btnBnb').classList.remove('active');
+  if (type === 'All') document.getElementById('btnAll').classList.add('active');
+  if (type === 'Hotel') document.getElementById('btnHotel').classList.add('active');
+  if (type === 'BnB') document.getElementById('btnBnb').classList.add('active');
+  document.getElementById('hotelSection').style.display = (type === 'All' || type === 'Hotel') ? 'block' : 'none';
+  document.getElementById('bnbSection').style.display = (type === 'All' || type === 'BnB') ? 'block' : 'none';
+  if (type === 'Hotel') {
+    document.getElementById('categorySelect').value = 'Hotel Guest Room';
+    document.getElementById('bookCategory').value = 'Hotel Guest Room';
+  }
+  if (type === 'BnB') {
+    document.getElementById('categorySelect').value = 'Airbnb / BnB';
+    document.getElementById('bookCategory').value = 'Airbnb / BnB';
+  }
+  fillRoomSelects();
+}
 function getPrice(roomText) {
-  if (roomText.includes('Single')) return 2000;
-  if (roomText.includes('Double')) return 3500;
-  if (roomText.includes('Executive')) return 4500;
-  if (roomText.includes('Deluxe')) return 6000;
+  let all = ROOMS_DATA["Hotel Guest Room"].concat(ROOMS_DATA["Airbnb / BnB"]);
+  for (let i = 0; i < all.length; i++) {
+    if (roomText.includes(all[i].name)) return all[i].price;
+  }
   return 2000;
 }
 function getRoomName(roomText) {
-  if (roomText.includes('Single')) return 'Single';
-  if (roomText.includes('Double')) return 'Double';
-  if (roomText.includes('Executive')) return 'Executive';
-  if (roomText.includes('Deluxe')) return 'Deluxe';
+  let all = ROOMS_DATA["Hotel Guest Room"].concat(ROOMS_DATA["Airbnb / BnB"]);
+  for (let i = 0; i < all.length; i++) {
+    if (roomText.includes(all[i].name)) return all[i].name;
+  }
   return 'Single';
 }
 function searchRooms() {
@@ -161,58 +334,88 @@ function searchRooms() {
   let checkOut = document.getElementById('checkOut').value;
   let room = document.getElementById('roomType').value;
   let guests = document.getElementById('guests').value;
+  let cat = document.getElementById('categorySelect').value;
   if (!checkIn || !checkOut) {
-    document.getElementById('searchResult').textContent = 'Chagua Check-in na Check-out kwanza';
+    document.getElementById('searchResult').textContent = 'Please select Check-in and Check-out first';
     document.getElementById('searchResult').style.color = 'red';
     return;
   }
   let nights = Math.round((new Date(checkOut) - new Date(checkIn)) / (1000 * 60 * 60 * 24));
   if (nights <= 0) {
-    document.getElementById('searchResult').textContent = 'Check-out lazima iwe baada ya Check-in';
+    document.getElementById('searchResult').textContent = 'Check-out must be after Check-in';
+    document.getElementById('searchResult').style.color = 'red';
+    return;
+  }
+  let roomName = getRoomName(room);
+  if (!isAvailable(roomName)) {
+    document.getElementById('searchResult').textContent = 'Sorry, ' + roomName + ' is Fully Booked. Please choose another room.';
     document.getElementById('searchResult').style.color = 'red';
     return;
   }
   let price = getPrice(room);
   let total = price * nights;
-  document.getElementById('searchResult').innerHTML = '✅ ' + room + ' inapatikana! ' + nights + ' nights x KSh ' + price + ' = <b>KSh ' + total + '</b> - ' + guests;
+  document.getElementById('searchResult').innerHTML = '✅ ' + cat + ' - ' + room + ' is available! ' + nights + ' nights x KSh ' + price + ' = <b>KSh ' + total + '</b> - ' + guests;
   document.getElementById('searchResult').style.color = '#16A34A';
   document.getElementById('bookCheckIn').value = checkIn;
   document.getElementById('bookCheckOut').value = checkOut;
+  document.getElementById('bookCategory').value = cat;
   document.getElementById('bookRoom').value = room;
   document.getElementById('bookGuests').value = guests;
   updateTotal();
   document.getElementById('bookingBox').scrollIntoView({behavior: 'smooth'});
 }
-function selectRoom(type) {
-  let map = { 'Single': 'Single - KSh 2,000', 'Double': 'Double - KSh 3,500', 'Executive': 'Executive - KSh 4,500', 'Deluxe': 'Deluxe - KSh 6,000' };
-  document.getElementById('bookRoom').value = map[type];
-  document.getElementById('roomType').value = map[type];
+function selectRoom(category, type) {
+  if (!isAvailable(type)) return alert('Sorry, ' + type + ' is Fully Booked. Please choose another room.');
+  let catLabel = category === 'Hotel' ? 'Hotel Guest Room' : 'Airbnb / BnB';
+  document.getElementById('categorySelect').value = catLabel;
+  document.getElementById('bookCategory').value = catLabel;
+  fillRoomSelects();
+  let all = ROOMS_DATA[catLabel];
+  for (let i = 0; i < all.length; i++) {
+    if (all[i].name === type) {
+      document.getElementById('roomType').value = all[i].label;
+      document.getElementById('bookRoom').value = all[i].label;
+    }
+  }
   updateTotal();
   document.getElementById('bookingBox').scrollIntoView({behavior: 'smooth'});
-  toast('Umechagua: ' + type);
+  toast('You selected: ' + catLabel + ' - ' + type);
 }
 function updateTotal() {
   let cin = document.getElementById('bookCheckIn').value;
   let cout = document.getElementById('bookCheckOut').value;
   let room = document.getElementById('bookRoom').value;
+  let cat = document.getElementById('bookCategory').value;
   let price = getPrice(room);
+  let roomName = getRoomName(room);
+  let btn = document.getElementById('confirmBtn');
+  if (room && !isAvailable(roomName)) {
+    document.getElementById('bookingTotal').innerHTML = '❌ ' + roomName + ' is Fully Booked. Please choose another room.';
+    btn.disabled = true;
+    btn.classList.add('btn-disabled');
+    btn.textContent = 'Fully Booked - Cannot Book';
+    return;
+  }
+  btn.disabled = false;
+  btn.classList.remove('btn-disabled');
+  btn.textContent = 'Confirm Booking - Get Receipt';
   if (!cin || !cout) {
-    document.getElementById('bookingTotal').textContent = 'TOTAL: Chagua dates ili kuona total';
+    document.getElementById('bookingTotal').textContent = 'TOTAL: Select dates to see total';
     return;
   }
   let nights = Math.round((new Date(cout) - new Date(cin)) / (1000 * 60 * 60 * 24));
   if (nights <= 0) {
-    document.getElementById('bookingTotal').textContent = 'Check-out lazima iwe baada ya Check-in';
+    document.getElementById('bookingTotal').textContent = 'Check-out must be after Check-in';
     return;
   }
   let total = price * nights;
-  document.getElementById('bookingTotal').innerHTML = getRoomName(room) + ' - ' + nights + ' nights x KSh ' + price + ' = <b>TOTAL: KSh ' + total + '</b>';
+  document.getElementById('bookingTotal').innerHTML = cat + ' - ' + getRoomName(room) + ' - ' + nights + ' nights x KSh ' + price + ' = <b>TOTAL: KSh ' + total + '</b>';
   let pay = document.getElementById('payMethod').value;
   let info = '';
   if (pay === 'Paybill') info = 'Paybill: ' + HOTEL_PAYBILL + ' - ' + HOTEL_NAME;
   if (pay === 'Till') info = 'Till: ' + HOTEL_TILL + ' - ' + HOTEL_NAME;
   if (pay === 'M-Pesa') info = 'M-Pesa: ' + HOTEL_MPESA + ' - ' + HOTEL_NAME;
-  if (pay.includes('Cash')) info = 'Lipa ukifika hotel - Cash';
+  if (pay.includes('Cash')) info = 'Pay on arrival at the hotel - Cash';
   document.getElementById('payInfo').textContent = info;
 }
 function confirmBooking() {
@@ -223,37 +426,27 @@ function confirmBooking() {
   let cin = document.getElementById('bookCheckIn').value;
   let cout = document.getElementById('bookCheckOut').value;
   let roomText = document.getElementById('bookRoom').value;
+  let cat = document.getElementById('bookCategory').value;
   let guests = document.getElementById('bookGuests').value;
   let pay = document.getElementById('payMethod').value;
   let code = document.getElementById('payCode').value.trim();
   let req = document.getElementById('specialReq').value.trim();
-  if (!name || !phone || !id) return alert('Jaza Jina + Simu + ID / Passport');
-  if (!cin || !cout) return alert('Chagua Check-in na Check-out');
+  if (!name || !phone || !id) return alert('Please fill in Name + Phone + ID / Passport');
+  if (!cin || !cout) return alert('Please select Check-in and Check-out');
   let nights = Math.round((new Date(cout) - new Date(cin)) / (1000 * 60 * 60 * 24));
-  if (nights <= 0) return alert('Check-out lazima iwe baada ya Check-in');
+  if (nights <= 0) return alert('Check-out must be after Check-in');
   let roomName = getRoomName(roomText);
+  if (!isAvailable(roomName)) return alert('Sorry, ' + roomName + ' is Fully Booked. Please choose another room.');
   let price = getPrice(roomText);
   let total = price * nights;
   ROOM_NUMBERS[roomName] = ROOM_NUMBERS[roomName] + 1;
   let roomNo = ROOM_NUMBERS[roomName];
   let bookingId = 'BK-' + Date.now().toString().slice(-5);
   let booking = {
-    id: bookingId,
-    name: name,
-    phone: phone,
-    idNo: id,
-    email: email,
-    checkIn: cin,
-    checkOut: cout,
-    nights: nights,
-    room: roomName,
-    roomNo: roomNo,
-    guests: guests,
-    price: price,
-    total: total,
-    pay: pay,
-    code: code || '-',
-    req: req || '-',
+    id: bookingId, name: name, phone: phone, idNo: id, email: email,
+    checkIn: cin, checkOut: cout, nights: nights,
+    category: cat, room: roomName, roomNo: roomNo, guests: guests,
+    price: price, total: total, pay: pay, code: code || '-', req: req || '-',
     date: new Date().toLocaleString()
   };
   BOOKINGS.unshift(booking);
@@ -265,14 +458,14 @@ function confirmBooking() {
 function renderBookings() {
   let div = document.getElementById('myBookings');
   if (BOOKINGS.length === 0) {
-    div.innerHTML = '<p style="text-align:center;color:#666;">Huna booking bado.</p>';
+    div.innerHTML = '<p style="text-align:center;color:#666;">You have no bookings yet.</p>';
     return;
   }
   div.innerHTML = '';
   BOOKINGS.slice(0, 5).forEach(function(b) {
     let d = document.createElement('div');
     d.style.cssText = 'background:#FFFBEB;padding:10px;border-radius:10px;margin-bottom:8px;';
-    d.innerHTML = '<b>' + b.id + ' - ' + b.name + ' - Room ' + b.roomNo + ' - ' + b.room + '</b><br>Check-in: ' + b.checkIn + ' | Check-out: ' + b.checkOut + ' | ' + b.nights + ' nights<br>Total: KSh ' + b.total + ' | ' + b.pay + '<br><button onclick="showReceiptById(\'' + b.id + '\')" style="background:#0F1B3D;color:white;border:none;padding:8px 12px;border-radius:8px;margin-top:6px;">View Receipt</button>';
+    d.innerHTML = '<b>' + b.id + ' - ' + b.name + ' - ' + (b.category || '') + ' - Room ' + b.roomNo + ' - ' + b.room + '</b><br>Check-in: ' + b.checkIn + ' | Check-out: ' + b.checkOut + ' | ' + b.nights + ' nights<br>Total: KSh ' + b.total + ' | ' + b.pay + '<br><button onclick="showReceiptById(\'' + b.id + '\')" style="background:#0F1B3D;color:white;border:none;padding:8px 12px;border-radius:8px;margin-top:6px;">View Receipt</button>';
     div.appendChild(d);
   });
 }
@@ -282,14 +475,14 @@ function makeReceipt(b) {
   html += 'RECEIPT - BOOKING CONFIRMED<br>';
   html += 'Booking ID: ' + b.id + '<br>Date: ' + b.date + '<br>';
   html += '<div style="border-top:1px dashed black;margin:8px 0;"></div>';
-  html += '<b>CONTACT YA MTEJA:</b><br>';
+  html += '<b>GUEST CONTACT:</b><br>';
   html += 'Name: ' + b.name + '<br>Phone: ' + b.phone + '<br>ID / Passport: ' + b.idNo + '<br>Email: ' + (b.email || '-') + '<br>';
   html += '<div style="border-top:1px dashed black;margin:8px 0;"></div>';
-  html += '<b>CONTACT YA HOTEL:</b><br>';
+  html += '<b>HOTEL CONTACT:</b><br>';
   html += 'Hotel: ' + HOTEL_NAME + '<br>Phone / WhatsApp: ' + HOTEL_MPESA + '<br>Email: ' + HOTEL_EMAIL + '<br>Location: ' + HOTEL_LOCATION + '<br>';
   html += '<div style="border-top:1px dashed black;margin:8px 0;"></div>';
-  html += '<b>ROOM BOOKED:</b><br>';
-  html += 'Room Type: ' + b.room + '<br>Room Number: Room ' + b.roomNo + '<br>Guests: ' + b.guests + '<br>';
+  html += '<b>BOOKING DETAILS:</b><br>';
+  html += 'Category: ' + (b.category || '') + '<br>Room / Apartment: ' + b.room + '<br>Room Number: Room ' + b.roomNo + '<br>Guests: ' + b.guests + '<br>';
   html += '<div style="border-top:1px dashed black;margin:8px 0;"></div>';
   html += '<b>DATES:</b><br>';
   html += 'Check-in: ' + b.checkIn + '<br>Check-out: ' + b.checkOut + '<br>Nights: ' + b.nights + ' nights<br>';
@@ -315,40 +508,109 @@ function closeReceipt() {
   document.getElementById('receiptModal').classList.remove('show');
 }
 function sendReceiptWA() {
-  if (!LAST_BOOKING) return alert('Hakuna receipt');
+  if (!LAST_BOOKING) return alert('No receipt');
   let b = LAST_BOOKING;
-  let text = 'Thank you for booking with FARAJA HOTEL\n\nRECEIPT - ' + HOTEL_NAME + '\nBooking: ' + b.id + '\n\nCONTACT YA MTEJA:\nName: ' + b.name + '\nPhone: ' + b.phone + '\nID: ' + b.idNo + '\n\nCONTACT YA HOTEL:\nHotel: ' + HOTEL_NAME + '\nPhone: ' + HOTEL_MPESA + '\nEmail: ' + HOTEL_EMAIL + '\nLocation: ' + HOTEL_LOCATION + '\n\nROOM BOOKED:\nRoom: ' + b.room + '\nRoom Number: Room ' + b.roomNo + '\nGuests: ' + b.guests + '\n\nDATES:\nCheck-in: ' + b.checkIn + '\nCheck-out: ' + b.checkOut + '\nNights: ' + b.nights + '\n\nTOTAL: KSh ' + b.total + '\nPayment: ' + b.pay + ' | Code: ' + b.code + '\n\nThank you for booking with FARAJA HOTEL - Welcome Again!';
+  let text = 'Thank you for booking with FARAJA HOTEL\n\nRECEIPT - ' + HOTEL_NAME + '\nBooking: ' + b.id + '\n\nGUEST CONTACT:\nName: ' + b.name + '\nPhone: ' + b.phone + '\nID: ' + b.idNo + '\n\nHOTEL CONTACT:\nHotel: ' + HOTEL_NAME + '\nPhone: ' + HOTEL_MPESA + '\nEmail: ' + HOTEL_EMAIL + '\nLocation: ' + HOTEL_LOCATION + '\n\nBOOKING DETAILS:\nCategory: ' + b.category + '\nRoom / Apartment: ' + b.room + '\nRoom Number: Room ' + b.roomNo + '\nGuests: ' + b.guests + '\n\nDATES:\nCheck-in: ' + b.checkIn + '\nCheck-out: ' + b.checkOut + '\nNights: ' + b.nights + '\n\nTOTAL: KSh ' + b.total + '\nPayment: ' + b.pay + ' | Code: ' + b.code + '\n\nThank you for booking with FARAJA HOTEL - Welcome Again!';
   let phone = String(b.phone).replace(/\D/g, '');
   if (phone.indexOf('0') === 0) phone = '254' + phone.slice(1);
   let target = phone.length >= 10 ? phone : HOTEL_PHONE;
   window.open('https://wa.me/' + target + '?text=' + encodeURIComponent(text), '_blank');
-  let hotelMsg = 'NEW BOOKING - ' + b.id + ' - ' + b.name + ' - Room ' + b.roomNo + ' - ' + b.room + ' - ' + b.checkIn + ' to ' + b.checkOut + ' - Total KSh ' + b.total;
+  let hotelMsg = 'NEW BOOKING - ' + b.id + ' - ' + b.name + ' - ' + b.category + ' - Room ' + b.roomNo + ' - ' + b.room + ' - ' + b.checkIn + ' to ' + b.checkOut + ' - Total KSh ' + b.total;
   setTimeout(function() {
-    if (confirm('Receipt imetumwa kwa Mteja. Umtumie pia Hotel?')) {
+    if (confirm('Receipt sent to Guest. Do you also want to send it to the Hotel?')) {
       window.open('https://wa.me/' + HOTEL_PHONE + '?text=' + encodeURIComponent(hotelMsg), '_blank');
     }
   }, 500);
 }
+function downloadReceiptImage() {
+  if (!LAST_BOOKING) return alert('No receipt');
+  let b = LAST_BOOKING;
+  let canvas = document.createElement('canvas');
+  canvas.width = 600;
+  canvas.height = 920;
+  let ctx = canvas.getContext('2d');
+  ctx.fillStyle = 'white';
+  ctx.fillRect(0, 0, 600, 920);
+  ctx.fillStyle = '#FF0080';
+  ctx.fillRect(0, 0, 600, 110);
+  ctx.fillStyle = 'white';
+  ctx.font = 'bold 32px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('FARAJA HOTEL', 300, 45);
+  ctx.font = '16px Arial';
+  ctx.fillText('Malindi Town | Phone: 0792485344', 300, 72);
+  ctx.fillText('Email: info@farajahotel.com', 300, 95);
+  ctx.fillStyle = 'black';
+  ctx.textAlign = 'left';
+  ctx.font = 'bold 20px Arial';
+  ctx.fillText('RECEIPT - BOOKING CONFIRMED', 30, 145);
+  ctx.font = '16px Arial';
+  let y = 175;
+  function line(label, value) { ctx.fillText(label + ': ' + value, 30, y); y += 30; }
+  function title(t) { y += 10; ctx.font = 'bold 17px Arial'; ctx.fillText(t, 30, y); ctx.font = '16px Arial'; y += 30; }
+  line('Booking ID', b.id);
+  line('Date', b.date);
+  title('GUEST CONTACT');
+  line('Name', b.name);
+  line('Phone', b.phone);
+  line('ID / Passport', b.idNo);
+  title('HOTEL CONTACT');
+  line('Hotel', 'FARAJA HOTEL');
+  line('Phone', '0792485344');
+  line('Email', 'info@farajahotel.com');
+  line('Location', 'Malindi Town');
+  title('BOOKING DETAILS');
+  line('Category', b.category);
+  line('Room / Apartment', b.room);
+  line('Room Number', 'Room ' + b.roomNo);
+  line('Guests', b.guests);
+  title('DATES');
+  line('Check-in', b.checkIn);
+  line('Check-out', b.checkOut);
+  line('Nights', b.nights + ' nights');
+  title('PAYMENT');
+  line('Price', 'KSh ' + b.price + ' x ' + b.nights + ' nights');
+  ctx.font = 'bold 20px Arial';
+  line('TOTAL', 'KSh ' + b.total);
+  ctx.font = '16px Arial';
+  line('Payment', b.pay + ' | Code: ' + b.code);
+  y += 20;
+  ctx.fillStyle = '#FF0080';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 16px Arial';
+  ctx.fillText('Thank you for booking with FARAJA HOTEL', 300, y);
+  ctx.fillText('Welcome Again!', 300, y + 25);
+  ctx.font = '14px Arial';
+  ctx.fillStyle = '#666';
+  ctx.fillText('Check-in from 12:00 PM | Check-out before 10:00 AM', 300, y + 50);
+  let link = document.createElement('a');
+  link.download = 'FARAJA-HOTEL-Receipt-' + b.id + '.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  alert('Real Receipt Image Downloaded! Now open WhatsApp and send this image to the guest - it will look like a real receipt.');
+}
 function printReceipt() {
-  if (!LAST_BOOKING) return alert('Hakuna receipt');
+  if (!LAST_BOOKING) return alert('No receipt');
   let w = window.open('', '_blank');
   w.document.write('<html><body>' + makeReceipt(LAST_BOOKING) + '</body></html>');
   w.document.close();
   w.print();
 }
 function chatHotel() {
-  let msg = 'Hello FARAJA HOTEL Malindi, nataka kuuliza kuhusu Guest Rooms - Single 2,000 / Double 3,500 / Executive 4,500 / Deluxe 6,000';
+  let msg = 'Hello FARAJA HOTEL Malindi, I would like to ask about Hotel Guest Rooms and Airbnb / BnB Apartments - Prices and Availability';
   window.open('https://wa.me/' + HOTEL_PHONE + '?text=' + encodeURIComponent(msg), '_blank');
 }
 function bookService(service) {
-  let msg = 'Hello FARAJA HOTEL, nataka ku-book: ' + service + '. Niko Guest / Nataka kuja. Tafadhali niambie bei na wakati.';
+  let msg = 'Hello FARAJA HOTEL, I would like to book: ' + service + '. I am a Guest / I would like to come. Please tell me the price and time.';
   window.open('https://wa.me/' + HOTEL_PHONE + '?text=' + encodeURIComponent(msg), '_blank');
-  toast('Umebook: ' + service + ' - WhatsApp imetumwa kwa Hotel');
+  toast('You booked: ' + service + ' - WhatsApp sent to Hotel');
 }
+renderRoomCards();
 renderBookings();
 document.getElementById('bookCheckIn').addEventListener('change', updateTotal);
 document.getElementById('bookCheckOut').addEventListener('change', updateTotal);
 document.getElementById('bookRoom').addEventListener('change', updateTotal);
+document.getElementById('bookCategory').addEventListener('change', function() { fillRoomSelects(); });
 document.getElementById('payMethod').addEventListener('change', updateTotal);
 </script>
 </body>
