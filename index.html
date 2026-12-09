@@ -147,9 +147,9 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 </div>
 
 <div class="box" style="border-color:#FFD600;">
-<h3 style="text-align:center;">⭐ Guest Reviews - Loved By Guests</h3>
-<p style="text-align:center;color:#666;font-size:13px;">Only positive reviews are shown here.</p>
-<p style="text-align:center;font-weight:bold;margin:8px 0;" id="publicRatingText">⭐ 4.9 Average - Based on Positive Reviews Only</p>
+<h3 style="text-align:center;">⭐ Guest Reviews</h3>
+<p style="text-align:center;color:#666;font-size:13px;">What our guests say about FARAJA HOTEL</p>
+<p style="text-align:center;font-weight:bold;margin:8px 0;" id="publicRatingText">⭐ 4.9 Average - Based on Guest Reviews</p>
 <div id="publicReviews"></div>
 <button class="btn btn-dark" onclick="document.getElementById('reviewFormBox').scrollIntoView({behavior:'smooth'})">Leave A Review</button>
 </div>
@@ -259,7 +259,21 @@ header button { background: #00E676; color: black; border: 3px solid white; padd
 <p style="color:#666;font-size:13px;margin:8px 0;">Enter password to unlock. Default Password: 1234</p>
 <div class="row"><div><label>Admin Password</label><input type="password" id="adminPass" placeholder="Enter 1234"></div></div>
 <button class="btn btn-green" onclick="unlockAdmin()">Unlock Admin</button>
+<p style="text-align:center;margin-top:8px;"><button onclick="showForgotPassword()" style="background:none;border:none;color:#FF0080;font-weight:bold;cursor:pointer;text-decoration:underline;">Forgot Password? - Reset With Admin ID No</button></p>
+<div id="forgotBox" style="display:none;background:#FFFBEB;padding:12px;border-radius:10px;margin-top:10px;">
+<p style="font-size:13px;"><b>Forgot Password</b><br>Enter your Admin ID No that you saved in Admin Side. If it matches, you can set a new password.</p>
+<div><label>Admin ID No *</label><input id="forgotID" placeholder="e.g. 34567890 - Your ID No"></div>
+<div><label>New Password *</label><input type="password" id="forgotNewPass" placeholder="Enter new password"></div>
+<button class="btn btn-orange" onclick="resetPasswordWithID()">Reset Password With ID No</button>
+</div>
 <div id="adminContent" style="display:none;margin-top:15px;">
+<div style="background:#E6FFFA;padding:12px;border-radius:10px;margin-bottom:12px;">
+<h4>🔐 Admin Security - Change Password + Admin ID No</h4>
+<p style="font-size:12px;color:#666;">Your Admin ID No is saved in Admin Side only. Guests cannot see it. It is used to reset password if you forget.</p>
+<div class="row"><div><label>Your Admin ID No * - For Forgot Password</label><input id="adminIDNo" placeholder="e.g. 34567890"></div><div><label>New Admin Password *</label><input type="password" id="newAdminPass" placeholder="Enter new password"></div></div>
+<button class="btn btn-dark" onclick="saveAdminSecurity()">Save ID No + New Password</button>
+<p id="adminSecurityInfo" style="font-size:12px;color:#666;margin-top:6px;"></p>
+</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
 <button class="admin-tab active" id="tabAvail" onclick="showAdminTab('avail')">Room Availability</button>
 <button class="admin-tab" id="tabRooms" onclick="showAdminTab('rooms')">Rooms Status</button>
@@ -330,7 +344,8 @@ let HOTEL_PAYBILL = "247247";
 let HOTEL_ACCOUNT = "555555";
 let HOTEL_TILL = "454544";
 let HOTEL_MPESA = "0792485344";
-let ADMIN_PASSWORD = "1234";
+let ADMIN_ID_NO = localStorage.getItem('faraja_admin_id') || "";
+let ADMIN_PASSWORD = localStorage.getItem('faraja_admin_pass') || "1234";
 let BOOKINGS = JSON.parse(localStorage.getItem('faraja_bookings') || '[]');
 let LAST_BOOKING = null;
 let CURRENT_SERVICE = 'Spa';
@@ -448,7 +463,7 @@ function submitReview() {
   if (!name || !text) return alert('Please fill in Name + Review');
   if (SELECTED_STARS === 0) return alert('Please click stars to rate');
   let isNeg = isNegativeReview(SELECTED_STARS, text);
-  let review = { name: name, category: cat, stars: SELECTED_STARS, text: text, date: new Date().toLocaleDateString(), status: isNeg ? 'blocked' : 'approved', reason: isNeg ? 'Negative - Blocked from guests - Admin only' : 'Positive - Shown to guests' };
+  let review = { name: name, category: cat, stars: SELECTED_STARS, text: text, date: new Date().toLocaleDateString(), status: isNeg ? 'blocked' : 'approved', reason: isNeg ? 'Private - Admin only' : 'Shown to guests' };
   REVIEWS.unshift(review);
   localStorage.setItem('faraja_reviews', JSON.stringify(REVIEWS));
   renderPublicReviews();
@@ -456,8 +471,8 @@ function submitReview() {
   document.getElementById('revText').value = '';
   setStars(0);
   document.getElementById('starText').textContent = 'Click stars to rate - 5 = Excellent, 1 = Poor';
-  if (isNeg) alert('Thank you for your feedback. Your review has been sent privately to the hotel management for improvement. It will NOT be shown to other guests.');
-  else toast('Thank you! Your positive review is now visible to guests.');
+  if (isNeg) alert('Thank you for your feedback. Your review has been sent privately to the hotel management.');
+  else toast('Thank you! Your review is now visible to guests.');
 }
 function renderPublicReviews() {
   let div = document.getElementById('publicReviews');
@@ -466,7 +481,7 @@ function renderPublicReviews() {
   let totalStars = 0;
   approved.forEach(function(r){ totalStars += r.stars; });
   let avg = (totalStars / approved.length).toFixed(1);
-  document.getElementById('publicRatingText').textContent = '⭐ ' + avg + ' Average - Based on ' + approved.length + ' Positive Reviews Only';
+  document.getElementById('publicRatingText').textContent = '⭐ ' + avg + ' Average - Based on ' + approved.length + ' Guest Reviews';
   document.getElementById('heroRating').textContent = '⭐ ' + avg + ' - Loved By Guests - See Reviews Below';
   div.innerHTML = '';
   approved.slice(0, 6).forEach(function(r){
@@ -481,9 +496,9 @@ function renderAdminReviews() {
   let div = document.getElementById('adminReviewsSection');
   let approved = REVIEWS.filter(function(r){ return r.status === 'approved'; });
   let blocked = REVIEWS.filter(function(r){ return r.status === 'blocked'; });
-  div.innerHTML = '<h4>⭐ All Reviews - Admin Only - Total: ' + REVIEWS.length + '</h4>';
-  div.innerHTML += '<p style="font-size:12px;color:#666;">Guests see ONLY ' + approved.length + ' positive reviews. Blocked: ' + blocked.length + ' negative reviews are hidden from guests.</p>';
-  div.innerHTML += '<h4 style="margin-top:12px;color:#00A651;">✅ Positive Reviews - Shown To Guests (' + approved.length + ')</h4>';
+  div.innerHTML = '<h4>⭐ All Reviews - Admin Only - Confidential - Total: ' + REVIEWS.length + '</h4>';
+  div.innerHTML += '<p style="font-size:12px;color:#666;">Admin Only - Guests see ' + approved.length + ' reviews. ' + blocked.length + ' reviews are kept private for Admin review.</p>';
+  div.innerHTML += '<h4 style="margin-top:12px;color:#00A651;">✅ Reviews Shown To Guests (' + approved.length + ')</h4>';
   approved.forEach(function(r){
     let realIdx = REVIEWS.indexOf(r);
     let d = document.createElement('div');
@@ -491,17 +506,17 @@ function renderAdminReviews() {
     d.innerHTML = '<b>' + r.name + ' - ' + r.stars + ' Stars - ' + r.category + ' - ' + r.date + '</b><br>' + r.text + '<br><button onclick="adminBlockReview(' + realIdx + ')" style="background:#FF0000;color:white;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Block This Review</button> <button onclick="adminDeleteReview(' + realIdx + ')" style="background:#0F1B3D;color:white;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Delete</button>';
     div.appendChild(d);
   });
-  div.innerHTML += '<h4 style="margin-top:15px;color:#FF0000;">🚫 Blocked Negative Reviews - Hidden From Guests - Admin Only (' + blocked.length + ')</h4>';
+  div.innerHTML += '<h4 style="margin-top:15px;color:#FF0000;">🚫 Private Reviews - Admin Only (' + blocked.length + ')</h4>';
   blocked.forEach(function(r){
     let realIdx = REVIEWS.indexOf(r);
     let d = document.createElement('div');
     d.style.cssText = 'background:#FFE4E4;padding:10px;border-radius:10px;margin-bottom:8px;border:2px solid #FF0000;';
-    d.innerHTML = '<b>🚫 BLOCKED - ' + r.name + ' - ' + r.stars + ' Stars - ' + r.category + ' - ' + r.date + '</b><br>' + r.text + '<br><span style="font-size:12px;color:#FF0000;">Reason: ' + r.reason + '</span><br><button onclick="adminApproveReview(' + realIdx + ')" style="background:#00E676;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Approve - Show To Guests</button> <button onclick="adminDeleteReview(' + realIdx + ')" style="background:#0F1B3D;color:white;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Delete</button>';
+    d.innerHTML = '<b>🚫 PRIVATE - ' + r.name + ' - ' + r.stars + ' Stars - ' + r.category + ' - ' + r.date + '</b><br>' + r.text + '<br><span style="font-size:12px;color:#FF0000;">Reason: ' + r.reason + '</span><br><button onclick="adminApproveReview(' + realIdx + ')" style="background:#00E676;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Approve - Show To Guests</button> <button onclick="adminDeleteReview(' + realIdx + ')" style="background:#0F1B3D;color:white;border:none;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer;">Delete</button>';
     div.appendChild(d);
   });
 }
 function adminBlockReview(idx) {
-  REVIEWS[idx].status = 'blocked'; REVIEWS[idx].reason = 'Blocked by Admin';
+  REVIEWS[idx].status = 'blocked'; REVIEWS[idx].reason = 'Blocked by Admin - Private';
   localStorage.setItem('faraja_reviews', JSON.stringify(REVIEWS));
   renderPublicReviews(); renderAdminReviews(); toast('Review blocked - Guests will no longer see it');
 }
@@ -515,6 +530,38 @@ function adminDeleteReview(idx) {
   REVIEWS.splice(idx, 1);
   localStorage.setItem('faraja_reviews', JSON.stringify(REVIEWS));
   renderPublicReviews(); renderAdminReviews(); toast('Review deleted');
+}
+function saveAdminSecurity() {
+  let idNo = document.getElementById('adminIDNo').value.trim();
+  let newPass = document.getElementById('newAdminPass').value.trim();
+  if (!idNo) return alert('Please enter your Admin ID No - It is needed for Forgot Password');
+  ADMIN_ID_NO = idNo;
+  localStorage.setItem('faraja_admin_id', idNo);
+  if (newPass) {
+    ADMIN_PASSWORD = newPass;
+    localStorage.setItem('faraja_admin_pass', newPass);
+  }
+  document.getElementById('adminSecurityInfo').textContent = 'Saved! Admin ID No: ' + idNo + ' - Password updated. Guests cannot see this.';
+  document.getElementById('newAdminPass').value = '';
+  toast('Admin Security Saved - ID No + Password Updated');
+}
+function showForgotPassword() {
+  let box = document.getElementById('forgotBox');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+}
+function resetPasswordWithID() {
+  let enteredID = document.getElementById('forgotID').value.trim();
+  let newPass = document.getElementById('forgotNewPass').value.trim();
+  if (!enteredID || !newPass) return alert('Please enter Admin ID No + New Password');
+  let savedID = localStorage.getItem('faraja_admin_id') || "";
+  if (!savedID) return alert('No Admin ID No saved yet. Please ask Admin to set ID No first in Admin > Security, or use default password 1234.');
+  if (enteredID !== savedID) return alert('Wrong Admin ID No. Only the real Admin knows this ID No. Try again.');
+  ADMIN_PASSWORD = newPass;
+  localStorage.setItem('faraja_admin_pass', newPass);
+  document.getElementById('forgotBox').style.display = 'none';
+  document.getElementById('adminPass').value = newPass;
+  alert('Password Reset Successful! Your new password is now saved. You can now click Unlock Admin.');
+  toast('Password Reset With ID No - Success');
 }
 function updateSocialLinks() {
   let t = document.getElementById('socialTikTok'); if (t) t.href = SOCIAL_LINKS.tiktok || "https://tiktok.com";
@@ -618,11 +665,16 @@ function addEvent() {
   toast('Event Published! Guests can now see it and share to TikTok, Facebook, Instagram, WhatsApp.');
 }
 function deleteEvent(idx) {
-  if (!confirm('Delete this event?')) return;
+  if (!confirm('Delete this event? It will disappear from Guest side immediately.')) return;
   EVENTS.splice(idx, 1);
   localStorage.setItem('faraja_events', JSON.stringify(EVENTS));
-  renderPublicEvents(); renderAdminEvents();
-  toast('Event deleted');
+  renderPublicEvents();
+  renderAdminEvents();
+  let publicDiv = document.getElementById('publicEvents');
+  if (publicDiv && EVENTS.length === 0) {
+    publicDiv.innerHTML = '<p style="text-align:center;color:#666;">No special events now. Follow us on TikTok, Facebook, Instagram for new events!</p>';
+  }
+  toast('Event deleted - It has disappeared from Guest side');
 }
 function renderAdminRevenue() {
   let div = document.getElementById('adminRevenueSection');
@@ -852,11 +904,18 @@ function openAdmin() {
 }
 function closeAdmin() { document.getElementById('adminModal').classList.remove('show'); }
 function unlockAdmin() {
+  ADMIN_PASSWORD = localStorage.getItem('faraja_admin_pass') || "1234";
   let pass = document.getElementById('adminPass').value.trim();
-  if (pass !== ADMIN_PASSWORD) { alert('Wrong Admin Password. Correct password is 1234. Please try again.'); return; }
+  if (pass !== ADMIN_PASSWORD) { alert('Wrong Admin Password. If you forgot, click Forgot Password below and use your Admin ID No.'); return; }
   TEMP_AVAILABILITY = JSON.parse(JSON.stringify(AVAILABILITY));
   document.getElementById('adminContent').style.display = 'block';
   showAdminTab('avail'); renderAdminAvail(); renderAdminRooms(); renderAdminBookings(); renderAdminReviews(); renderAdminRevenue(); renderAdminEvents();
+  setTimeout(function(){
+    let idField = document.getElementById('adminIDNo');
+    if (idField) idField.value = localStorage.getItem('faraja_admin_id') || "";
+    let info = document.getElementById('adminSecurityInfo');
+    if (info) info.textContent = localStorage.getItem('faraja_admin_id') ? 'Admin ID No is saved: ' + localStorage.getItem('faraja_admin_id') + ' - Keep it secret.' : 'No Admin ID No saved yet. Please set your ID No now so you can reset password later.';
+  }, 100);
   toast('Admin Unlocked - Welcome!');
 }
 function showAdminTab(tab) {
@@ -949,7 +1008,7 @@ function adminAdjustDates(idx) {
   let newCin = document.getElementById('adminCin-' + idx).value;
   let newCout = document.getElementById('adminCout-' + idx).value;
   if (!newCin || !newCout) return alert('Please select both dates');
-  let nights = b.category === 'Other Hotel Facility' ? Math.round((new Date(newCout) - new Date(newCin)) / (1000 * 60 * 60 * 24)) + 1 : Math.round((new Date(newCout) - new Date(newCin)) / (1000 * 60 * 60 * 24));
+  let nights = b.category === 'Other Hotel Facility' ? Math.round((new Date(newCout) - new Date(newCin)) / (1000 * 60 * 60 * 24) + 1 : Math.round((new Date(newCout) - new Date(newCin)) / (1000 * 60 * 60 * 24));
   if (nights <= 0) return alert('Check-out must be after Check-in');
   b.checkIn = newCin; b.checkOut = newCout; b.nights = nights; b.total = b.price * nights;
   localStorage.setItem('faraja_bookings', JSON.stringify(BOOKINGS));
@@ -1163,7 +1222,8 @@ function sendReceiptWA() {
   let phone = String(b.phone).replace(/\D/g, '');
   if (phone.indexOf('0') === 0) phone = '254' + phone.slice(1);
   if (phone.length < 10) return alert('Guest phone number is not valid. Please check the phone number you entered: ' + b.phone);
-  window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank');
+  window```js
+.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank');
   toast('Receipt sent to YOUR WhatsApp - Guest: ' + b.phone + ' - Copy kept in Admin');
 }
 function downloadReceiptImage() {
